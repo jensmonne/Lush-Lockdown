@@ -1,41 +1,48 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static PuzzelEvent;
+
+public delegate void PuzzleHandler(string puzzleId, PuzzleEvent evt);
 
 public class GameEventBus : MonoBehaviour
 {
-    private readonly List<Action<string>> handlers = new List<Action<string>>();
-    private readonly Queue<string> queue = new Queue<string>();
-
-    public void Subscribe(Action<string> handler)
+    private struct Pending
     {
-        if (handler == null || handlers.Contains(handler)) return;   // no nulls, no double listeners
+        public string PuzzleId;
+        public PuzzleEvent Evt;
+    }
+
+    private readonly List<PuzzleHandler> handlers = new List<PuzzleHandler>();
+    private readonly Queue<Pending> queue = new Queue<Pending>();
+
+    public void Subscribe(PuzzleHandler handler)
+    {
+        if (handler == null || handlers.Contains(handler)) return;
         handlers.Add(handler);
     }
 
-    public void Unsubscribe(Action<string> handler)
+    public void Unsubscribe(PuzzleHandler handler)
     {
         handlers.Remove(handler);
     }
 
-    public void Publish(string eventId)
+    public void Publish(string puzzleId, PuzzleEvent evt)
     {
-        if (string.IsNullOrEmpty(eventId)) return;
-        queue.Enqueue(eventId);                                      // delivered later, in Update
+        queue.Enqueue(new Pending { PuzzleId = puzzleId, Evt = evt });
     }
 
     private void Update()
     {
-        int count = queue.Count;                                     // only what was waiting at the start of the frame
+        int count = queue.Count;
         for (int i = 0; i < count; i++)
         {
-            string eventId = queue.Dequeue();
+            Pending p = queue.Dequeue();
 
-            Action<string>[] snapshot = handlers.ToArray();          // copy, so a handler can unsubscribe while we deliver
-            foreach (Action<string> handler in snapshot)
+            PuzzleHandler[] snapshot = handlers.ToArray();
+            foreach (PuzzleHandler handler in snapshot)
             {
-                try { handler(eventId); }
-                catch (Exception e) { Debug.LogException(e, this); } // one broken listener must not block the others
+                try { handler(p.PuzzleId, p.Evt); }
+                catch (System.Exception e) { Debug.LogException(e, this); }
             }
         }
     }

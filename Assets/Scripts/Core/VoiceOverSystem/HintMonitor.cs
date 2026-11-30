@@ -3,64 +3,125 @@ using UnityEngine;
 
 public class HintMonitor : MonoBehaviour
 {
-    [SerializeField] private int maxAttempts = 3;
-    [SerializeField] private float maxSeconds = 60f;
-    [SerializeField] private float cooldown = 30f;
-    public int hintlevel;
+    public event Action<HintEvent> OnHint;        // a hint is due: play step.cue
+    public event Action<float> OnHintDenied;      // asked too soon: seconds left
 
-    public event Action<string, int> OnStuck;     // (puzzleId, level)
+    public int HintLevel => level;
+    public bool HasMoreHints => watching && settings != null && level < settings.Count;
+    public float CooldownLeft => cooldownLeft;
 
+    private HintSettings settings;
     private string puzzleId;
-    private int failedAttempts;
-    private float timer;
-    private float cooldownLeft;
     private bool watching;
+    private int level;
+    private int failedAttempts;
+    private float idleTimer;
+    private float cooldownLeft;
+    private bool narrationBusy;
+    private HintEvent lastHint;
+    private bool hasLastHint;
 
-    public void Watch(string id)
+    public void Watch(string id, HintSettings hintSettings)
     {
         puzzleId = id;
+        settings = hintSettings;
         watching = true;
-        hintlevel = 0;
+        level = 0;
         ResetCounters();
         cooldownLeft = 0f;
+        hasLastHint = false;
+
+        if (settings == null)
+            Debug.LogWarning($"HintMonitor: puzzle '{id}' has no HintSettings, so it gets no hints.", this);
     }
 
     public void StopWatching() => watching = false;
 
-    public void ReportFailedAttempt() => failedAttempts++;
+    public void ReportActivity()
+    {
+        if (watching) idleTimer = 0f;
+    }
+
+    public void ReportFailedAttempt()
+    {
+        if (watching) failedAttempts++;
+    }
+
+    public void SetNarrationBusy(bool busy)
+    {
+        if (narrationBusy && !busy) idleTimer = 0f;   // fresh idle period after the line ends
+        narrationBusy = busy;
+    }
 
     private void Update() => CheckProgress();
 
     public void CheckProgress()
     {
-        if (!watching) return;
+        if (!watching || settings == null) return;
 
-        timer += Time.deltaTime;
         if (cooldownLeft > 0f) cooldownLeft -= Time.deltaTime;
+        if (narrationBusy) return;                    // the player is listening, not idle
 
-        if (cooldownLeft <= 0f && IsStuck())
-            GiveHint();
+        idleTimer += Time.deltaTime;
+
+        if (!HasMoreHints || cooldownLeft > 0f) return;
+
+        HintStep step = settings.steps[level];
+        if (step.idleSeconds > 0f && idleTimer >= step.idleSeconds)
+            Trigger(HintReason.Idle);
+        else if (step.failedAttempts > 0 && failedAttempts >= step.failedAttempts)
+            Trigger(HintReason.FailedAttempts);
     }
 
-    public void RequestHint()
+    public bool RequestHint()
     {
-        if (!watching || cooldownLeft > 0f) return;   // no spamming
-        GiveHint();
+        if (!watching || settings == null) return false;
+
+        if (cooldownLeft > 0f)
+        {
+            OnHintDenied?.Invoke(cooldownLeft);
+            return false;
+        }
+
+        if (HasMoreHints) { Trigger(HintReason.Requested); return true; }
+
+        if (hasLastHint) { ReplayLast(); return true; }
+
+        return false;
     }
 
-    private bool IsStuck() => failedAttempts >= maxAttempts || timer >= maxSeconds;
-
-    private void GiveHint()
+    private void Trigger(HintReason reason)
     {
-        OnStuck?.Invoke(puzzleId, hintlevel);
-        hintlevel++;
+        HintStep step = settings.steps[level];
+        HintEvent e = new HintEvent
+        {
+            PuzzleId = puzzleId,
+            Level = level,
+            Reason = reason,
+            Step = step
+        };
+
+        lastHint = e;
+        hasLastHint = true;
+
+        level++;                                      // update the state first, then tell the listeners
         ResetCounters();
-        cooldownLeft = cooldown;
+        cooldownLeft = Mathf.Max(0f, step.cooldown);
+
+        OnHint?.Invoke(e);
+    }
+
+    private void ReplayLast()
+    {
+        HintEvent e = lastHint;
+        e.Reason = HintReason.Requested;
+        cooldownLeft = Mathf.Max(0f, e.Step.cooldown);
+        OnHint?.Invoke(e);
     }
 
     private void ResetCounters()
     {
         failedAttempts = 0;
-        timer = 0f;
+        idleTimer = 0f;
     }
 }

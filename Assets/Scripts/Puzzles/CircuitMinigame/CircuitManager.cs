@@ -5,9 +5,9 @@ using UnityEngine;
 /// Orchestrates the puzzle: starts generation, checks after each rotation whether the puzzle is solved,
 /// and handles success, damage, and feedback. The grid itself is built by CircuitGridGenerator.
 /// </summary>
-public class CircuitManager : MonoBehaviour
+public class CircuitManager : MiniGame
 {
-    [SerializeField] private string puzzleId;
+ 
     [SerializeField] private bool IsCompleted;
     [SerializeField] private List<TwistRing> allRings = new List<TwistRing>();
     [SerializeField] private int currentAttempts;
@@ -26,6 +26,7 @@ public class CircuitManager : MonoBehaviour
 
     private CircuitGridData grid;
 
+
     private void Reset()
     {
         gridGenerator = GetComponent<CircuitGridGenerator>();
@@ -39,9 +40,9 @@ public class CircuitManager : MonoBehaviour
 
     public void Initializepuzzel()
     {
-       
         IsCompleted = false;
         currentAttempts = 0;
+        BeginPuzzle();                 // <- add: starts the hint monitor, publishes Started
     }
 
     [ContextMenu("Generate Grid Now")]
@@ -76,6 +77,7 @@ public class CircuitManager : MonoBehaviour
         if (IsCompleted) return;
 
         currentAttempts++;
+        ReportActivity();                  // <- add: the player is busy, so no hint
 
         if (CheckCircuit())
         {
@@ -105,6 +107,7 @@ public class CircuitManager : MonoBehaviour
     public void triggerSuccessState()
     {
         IsCompleted = true;
+        CompletePuzzle();                  // <- add: stops hints, publishes Solved
         if (visualController != null)
         {
             visualController.SetPowerActive(true);
@@ -124,4 +127,5 @@ public class CircuitManager : MonoBehaviour
             visualController.PlayElectricShockEffect();
         }
     }
+
 }

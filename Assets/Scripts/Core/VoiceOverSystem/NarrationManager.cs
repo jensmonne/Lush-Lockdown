@@ -1,54 +1,106 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static PuzzelEvent;
 
 public class NarrationManager : MonoBehaviour
 {
+    [Header("Links")]
+    [SerializeField] private HintMonitor monitor;        // found automatically if empty
+    [SerializeField] private GameEventBus bus;           // found automatically if empty
     [SerializeField] private ClueTable clueTable;
-    [SerializeField] private MonoBehaviour ttsBehaviour;   // drag CloudTTSEngine or LocalTTSEngine here
-    private TTSEngine tts;
     [SerializeField] private SpatialAudioSource audioSource;
-    private enum State { Idle, Synthesizing, Playing }
-    private State state = State.Idle;
-    private VoiceCue current;
-    private int token;
+    [SerializeField] private SubtitleDisplay subs;       // optional: no subtitles if empty
+
+    [Header("Settings")]
     [SerializeField] private int maxQueueSize = 5;
-    private readonly List<VoiceCue> queue = new List<VoiceCue>();   // needs using System.Collections.Generic;
-    [SerializeField] private GameEventBus bus;
+    [SerializeField] private VoiceCue hintDeniedCue;     // optional: "give it a moment"
+
+    private readonly List<VoiceCue> queue = new List<VoiceCue>();
+    private VoiceCue current;
+
     private void Awake()
     {
-        tts = ttsBehaviour as TTSEngine;
-        if (tts == null)
-            Debug.LogError("ttsBehaviour does not implement TTSEngine", this);
+        if (monitor == null) monitor = FindAnyObjectByType<HintMonitor>();
+        if (bus == null) bus = FindAnyObjectByType<GameEventBus>();
+
+        if (clueTable == null) Debug.LogWarning("NarrationManager: no ClueTable, puzzle events will be silent.", this);
+        if (audioSource == null) Debug.LogError("NarrationManager: no SpatialAudioSource assigned.", this);
     }
-    private void Update()
+
+    private void OnEnable()
     {
-        if (state == State.Playing && !audioSource.IsPlaying)
+        if (bus != null) bus.Subscribe(OnPuzzleEvent);
+        if (monitor != null)
         {
-            current = null;
-            state = State.Idle;
+            monitor.OnHint += OnHint;
+            monitor.OnHintDenied += OnHintDenied;
         }
-
-        if (state == State.Idle && queue.Count > 0)
-            StartNext();
+        if (audioSource != null) audioSource.OnFinished += OnLineFinished;
     }
 
-    public void OnEvent(string evt) 
+    private void OnDisable()
     {
-        VoiceCue cue = clueTable.Lookup(evt);
-        if (cue == null) return;      // most events have no narration
-        Play(cue);
+        if (bus != null) bus.Unsubscribe(OnPuzzleEvent);
+        if (monitor != null)
+        {
+            monitor.OnHint -= OnHint;
+            monitor.OnHintDenied -= OnHintDenied;
+        }
+        if (audioSource != null) audioSource.OnFinished -= OnLineFinished;
     }
+
+    // ---------- What starts a line ----------
+
+    private void OnPuzzleEvent(string puzzleId, PuzzleEvent evt)
+    {
+        if (clueTable == null) return;
+        if (evt == PuzzleEvent.Solved) queue.Clear();     // a waiting hint is useless now
+        Play(clueTable.Lookup(puzzleId, evt));
+    }
+
+    private void OnHint(HintEvent e)
+    {
+        if (e.Step != null) Play(e.Step.cue);
+    }
+
+    private void OnHintDenied(float secondsLeft)
+    {
+        Play(hintDeniedCue);
+    }
+
+    // ---------- Playback ----------
+
     public void Play(VoiceCue cue)
     {
         if (cue == null) return;
-        if (cue == current || queue.Contains(cue)) return;     // no duplicates
+        if (cue == current || queue.Contains(cue)) return;
 
-        // a more important line cuts in
-        if (state != State.Idle && cue.Priority > current.Priority)
-            StopCurrent();
+        if (ShouldInterrupt(cue)) Halt();
 
-        // insert before the first line with a lower priority, so equal priorities keep their order
+        Enqueue(cue);
+
+        if (current == null) AdvanceOrIdle();
+    }
+
+    public void StopCurrent()
+    {
+        Halt();
+        AdvanceOrIdle();
+    }
+
+    private bool ShouldInterrupt(VoiceCue cue) => current != null && cue.Priority > current.Priority;
+
+    private void OnLineFinished()
+    {
+        if (subs != null) subs.Hide();
+        current = null;
+        AdvanceOrIdle();
+    }
+
+    // ---------- Internals ----------
+
+    private void Enqueue(VoiceCue cue)
+    {
         int index = queue.Count;
         for (int i = 0; i < queue.Count; i++)
         {
@@ -56,52 +108,37 @@ public class NarrationManager : MonoBehaviour
         }
         queue.Insert(index, cue);
 
-        // too many waiting: drop the least important one (last in the list)
-        if (queue.Count > maxQueueSize)
+        while (queue.Count > maxQueueSize)
             queue.RemoveAt(queue.Count - 1);
-
     }
-    public void StopCurrent()
+
+    private void Halt()
     {
-        token++;                 // a TTS result that arrives late will now be ignored
-        audioSource.Stop();
+        if (audioSource != null) audioSource.Stop();
+        if (subs != null) subs.Hide();
         current = null;
-        state = State.Idle;
     }
-    private async void StartNext()
+
+    private void AdvanceOrIdle()
     {
-        current = queue[0];
-        queue.RemoveAt(0);
-        state = State.Synthesizing;
-        int myToken = ++token;
-
-        AudioClip clip = current.Clip;                    // pre-rendered? then no TTS call
-        if (clip == null && tts != null)
+        while (queue.Count > 0)
         {
-            try
-            {
-                clip = await tts.SynthesizeAsync(current.Text, current.VoiceId);
-                if (clip != null) current.Clip = clip;    // cache it for next time
-            }
-            catch (System.Exception e)
-            {
-                Debug.LogWarning("TTS failed: " + e.Message, this);
-            }
-        }
+            VoiceCue next = queue[0];
+            queue.RemoveAt(0);
 
-        if (myToken != token) return;                     // stopped while we were waiting
+            if (next.Clip == null || audioSource == null)
+            {
+                Debug.LogWarning($"NarrationManager: cue '{next.name}' has no recording, skipped.", this);
+                continue;
+            }
 
-        if (clip == null)                                 // TTS failed, so skip this line
-        {
-            current = null;
-            state = State.Idle;
+            current = next;
+            audioSource.Play(current.Clip);
+            if (subs != null) subs.Show(current.Subtitle);
+            if (monitor != null) monitor.SetNarrationBusy(true);
             return;
         }
 
-        audioSource.PlayAt(clip);
-        state = State.Playing;
+        if (monitor != null) monitor.SetNarrationBusy(false);
     }
-    private void OnEnable() => bus.Subscribe(OnEvent);
-    private void OnDisable() => bus.Unsubscribe(OnEvent);
-
 }
