@@ -68,8 +68,8 @@ public abstract class MiniGame : MonoBehaviour
         if (linked) return;
         linked = true;
 
-        if (hintMonitor == null) hintMonitor = FindFirstObjectByType<HintMonitor>();
-        if (bus == null) bus = FindFirstObjectByType<GameEventBus>();
+        if (hintMonitor == null) hintMonitor = FindAnyObjectByType<HintMonitor>();
+        if (bus == null) bus = FindAnyObjectByType<GameEventBus>();
 
         if (hintMonitor == null) Debug.LogWarning($"{name}: no HintMonitor in the scene, hints are off.", this);
         if (bus == null) Debug.LogWarning($"{name}: no GameEventBus in the scene, narration events are off.", this);
