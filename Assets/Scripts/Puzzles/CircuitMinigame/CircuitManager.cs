@@ -7,7 +7,7 @@ using UnityEngine;
 /// </summary>
 public class CircuitManager : MiniGame
 {
-    [SerializeField] private string puzzleId;
+ 
     [SerializeField] private bool IsCompleted;
     [SerializeField] private List<TwistRing> allRings = new List<TwistRing>();
     [SerializeField] private int currentAttempts;
@@ -77,9 +77,9 @@ public class CircuitManager : MiniGame
 
     public void Initializepuzzel()
     {
-       
         IsCompleted = false;
         currentAttempts = 0;
+        BeginPuzzle();                 // <- add: starts the hint monitor, publishes Started
     }
 
     [ContextMenu("Generate Grid Now")]
@@ -115,6 +115,7 @@ public class CircuitManager : MiniGame
         if (IsCompleted) return;
 
         currentAttempts++;
+        ReportActivity();                  // <- add: the player is busy, so no hint
 
         if (CheckCircuit())
         {
@@ -143,6 +144,7 @@ public class CircuitManager : MiniGame
     public void triggerSuccessState()
     {
         IsCompleted = true;
+        CompletePuzzle();                  // <- add: stops hints, publishes Solved
         if (visualController != null)
         {
             visualController.SetPowerActive(true);
@@ -164,4 +166,5 @@ public class CircuitManager : MiniGame
             visualController.PlayElectricShockEffect();
         }
     }
+
 }

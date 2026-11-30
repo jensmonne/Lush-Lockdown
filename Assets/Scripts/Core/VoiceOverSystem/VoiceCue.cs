@@ -1,11 +1,14 @@
-using System;
 using UnityEngine;
 
-[Serializable]
-public class VoiceCue
+[CreateAssetMenu(menuName = "Narration/Voice Cue")]
+public class VoiceCue : ScriptableObject
 {
-    public string Text;
-    public string VoiceId;
-    public int Priority;      // higher number wins
-    public AudioClip Clip;    // optional pre-rendered audio
+    [SerializeField] private AudioClip clip;
+    [TextArea(1, 3)]
+    [SerializeField] private string subtitle;
+    [SerializeField] private int priority = 1;
+
+    public AudioClip Clip => clip;
+    public string Subtitle => subtitle;
+    public int Priority => priority;
 }

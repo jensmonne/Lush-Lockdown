@@ -1,30 +1,29 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static PuzzelEvent;
 
 [CreateAssetMenu(menuName = "Narration/Clue Table")]
 public class ClueTable : ScriptableObject
 {
-    [Serializable] public class EventCue { public string eventId; public VoiceCue cue; }
-    [Serializable] public class HintSet { public string puzzleId; public VoiceCue[] hints; }
-
-    [SerializeField] private List<EventCue> eventCues = new List<EventCue>();
-    [SerializeField] private List<HintSet> hintSets = new List<HintSet>();
-
-    public VoiceCue Lookup(string eventId)
+    [Serializable]
+    public class EventCue
     {
-        foreach (var e in eventCues)
-            if (e.eventId == eventId) return e.cue;
-        return null;
+        public string puzzleId;       // empty = any puzzle
+        public PuzzleEvent evt;
+        public VoiceCue cue;
     }
 
-    public VoiceCue NextHint(string puzzleId, int level)
+    [SerializeField] private List<EventCue> events = new List<EventCue>();
+
+    public VoiceCue Lookup(string puzzleId, PuzzleEvent evt)
     {
-        foreach (var set in hintSets)
-        {
-            if (set.puzzleId != puzzleId || set.hints == null || set.hints.Length == 0) continue;
-            return set.hints[Mathf.Min(level, set.hints.Length - 1)];
-        }
+        foreach (EventCue e in events)
+            if (e.evt == evt && e.puzzleId == puzzleId) return e.cue;
+
+        foreach (EventCue e in events)
+            if (e.evt == evt && string.IsNullOrEmpty(e.puzzleId)) return e.cue;
+
         return null;
     }
 }
