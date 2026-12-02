@@ -66,6 +66,7 @@ Material:
     - _Wobble_X: 1
     - _Wobble_Y: 0
     - _Wobble_Z: 1
+    - _XRMotionVectorsPass: 1
     m_Colors:
     - _Fill: {r: 1, g: -0.2, b: 0, a: 0}
     - _FillAmount: {r: 0, g: 0, b: 0, a: 0}
