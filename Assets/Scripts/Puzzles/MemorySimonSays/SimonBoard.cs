@@ -74,6 +74,12 @@ public class SimonBoard : MonoBehaviour
         Run(FailRoutine());
     }
 
+    // All buttons blink twice together, without tones, to show the puzzle is solved.
+    public void ShowSuccess()
+    {
+        Run(SuccessRoutine());
+    }
+
     private void Run(IEnumerator r)
     {
         if (routine != null) StopCoroutine(routine);
@@ -111,6 +117,22 @@ public class SimonBoard : MonoBehaviour
 
         routine = null;
         OnFailFinished?.Invoke();
+    }
+
+    private IEnumerator SuccessRoutine()
+    {
+        SetInputEnabled(false);
+
+        for (int n = 0; n < 2; n++)
+        {
+            foreach (SimonButton b in buttons)
+            {
+                if (b != null) b.Flash(400f, false);
+            }
+            yield return new WaitForSeconds(0.8f);
+        }
+
+        routine = null;
     }
 
     private void HandleButtonPressed(SimonColour c)

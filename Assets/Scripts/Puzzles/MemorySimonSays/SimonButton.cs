@@ -15,16 +15,27 @@ public class SimonButton : MonoBehaviour
     [SerializeField] private AudioSource sfx;
 
     [Header("Feel")]
-    [SerializeField] private Vector3 pressOffset = new Vector3(0f, -0.015f, 0f); // local space
-    [SerializeField] private Color litColour = Color.white;
+    [SerializeField] private float pressDepth = 0.04f;   // metres the cap sinks (local -Y)
+    [SerializeField] private float pressHoldMs = 400f;   // how long a player press stays lit
     [SerializeField] private float litIntensity = 2f;
-    [SerializeField] private float pressFlashMs = 250f;
+
+    [Header("Debug")]
+    [SerializeField] private bool debugLog = true; // turn off once it works
 
     public event Action<SimonColour> OnPressed;
     public SimonColour Colour => colour;
 
+    // Different shaders name their main colour differently, so we drive all of them.
+    private static readonly int[] MainColourIds =
+    {
+        Shader.PropertyToID("_BaseColor"), // URP / HDRP
+        Shader.PropertyToID("_Color")      // Built-in
+    };
     private static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
+
     private Material mat;
+    private Color[] baseColours;
+    private Color glowColour;
     private Vector3 restPosition;
     private Coroutine flashRoutine;
 
@@ -42,11 +53,26 @@ public class SimonButton : MonoBehaviour
         }
 
         mat = glow.material; // instance, so buttons don't share glow
-        if (!mat.HasProperty(EmissionId))
+
+        baseColours = new Color[MainColourIds.Length];
+        for (int i = 0; i < MainColourIds.Length; i++)
         {
-            Debug.LogWarning($"SimonButton: material '{mat.name}' has no _EmissionColor. Use a Lit shader.", this);
+            if (mat.HasProperty(MainColourIds[i])) baseColours[i] = mat.GetColor(MainColourIds[i]);
         }
+
+        // Each button glows in its own colour, a little brighter than its resting colour.
+        Color rest = mat.HasProperty(MainColourIds[0]) ? baseColours[0] : baseColours[1];
+        Color.RGBToHSV(rest, out float h, out float s, out _);
+        glowColour = Color.HSVToRGB(h, Mathf.Max(s, 0.6f), 1f); // same hue, full brightness
+
         mat.EnableKeyword("_EMISSION");
+        mat.globalIlluminationFlags &= ~MaterialGlobalIlluminationFlags.EmissiveIsBlack;
+
+        if (debugLog)
+        {
+            Debug.Log($"SimonButton {colour}: material '{mat.name}', shader '{mat.shader.name}', " +
+                      $"emission={mat.HasProperty(EmissionId)}", this);
+        }
         SetLit(false);
     }
 
@@ -73,6 +99,7 @@ public class SimonButton : MonoBehaviour
     // Light up, push the cap down and play the tone for the given time.
     public void Flash(float ms, bool playSound = true)
     {
+        if (debugLog) Debug.Log($"SimonButton {colour}: flash {ms} ms", this);
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(FlashRoutine(ms / 1000f, playSound));
     }
@@ -87,7 +114,7 @@ public class SimonButton : MonoBehaviour
     private IEnumerator FlashRoutine(float seconds, bool playSound)
     {
         SetLit(true);
-        cap.localPosition = restPosition + pressOffset;
+        cap.localPosition = restPosition + Vector3.down * pressDepth;
         if (playSound && sfx != null) sfx.Play();
 
         yield return new WaitForSeconds(seconds);
@@ -100,12 +127,22 @@ public class SimonButton : MonoBehaviour
     private void SetLit(bool on)
     {
         if (mat == null) return;
-        mat.SetColor(EmissionId, on ? litColour * litIntensity : Color.black);
+
+        for (int i = 0; i < MainColourIds.Length; i++)
+        {
+            if (!mat.HasProperty(MainColourIds[i])) continue;
+            mat.SetColor(MainColourIds[i], on ? glowColour : baseColours[i]);
+        }
+        if (mat.HasProperty(EmissionId))
+        {
+            mat.SetColor(EmissionId, on ? glowColour * litIntensity : Color.black);
+        }
     }
 
     private void HandleSelect(SelectEnterEventArgs args)
     {
+        if (debugLog) Debug.Log($"SimonButton {colour}: selected", this);
         OnPressed?.Invoke(colour);
-        Flash(pressFlashMs);
+        Flash(pressHoldMs);
     }
 }

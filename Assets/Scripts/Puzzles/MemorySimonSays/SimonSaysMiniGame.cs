@@ -9,6 +9,8 @@ public class SimonSaysMiniGame : MiniGame
     private int round;
     private int inputIndex;
     private bool acceptingInput;
+    public int Round => round;
+    public int TargetRounds => targetRounds;
 
     // Right-click the component header in Play mode -> "Debug: start Simon Says".
     [ContextMenu("Debug: start Simon Says")]
@@ -16,19 +18,27 @@ public class SimonSaysMiniGame : MiniGame
     {
         BeginPuzzle();
     }
+    private void Start()
+    {
+        BeginPuzzle();
+    }
 
     protected override void BeginPuzzle()
     {
+        base.BeginPuzzle();   // resets IsSolved/Attempts, starts hints, publishes Started
+
+        StopAllCoroutines();
         sequence.Clear();
         round = 0;
         inputIndex = 0;
         acceptingInput = false;
 
-        Unsubscribe(); // never subscribe twice
+        Unsubscribe();
         board.OnColourPressed += HandlePress;
         board.OnSequenceFinished += HandleSequenceFinished;
         board.OnFailFinished += HandleFailFinished;
 
+        Debug.Log($"Simon Says: start, target rounds = {targetRounds}", this);
         NextRound();
     }
 
@@ -37,6 +47,7 @@ public class SimonSaysMiniGame : MiniGame
     {
         round++;
         sequence.AddRandom();
+        Debug.Log($"Simon Says: round {round}/{targetRounds}, length {sequence.Length}", this);
         PlaySequence();
     }
 
@@ -91,6 +102,8 @@ public class SimonSaysMiniGame : MiniGame
     {
         acceptingInput = false;
         board.SetInputEnabled(false);
+        board.ShowSuccess();
+        Debug.Log("Simon Says: puzzle solved.");
         Unsubscribe();
     }
 

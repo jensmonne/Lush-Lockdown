@@ -447,6 +447,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimonDebugOverlay
   sequence: {fileID: 248760725}
+  game: {fileID: 248760727}
   labelOffset: {x: 0, y: 0.5, z: 0}
 --- !u!1 &1562957699
 GameObject:
