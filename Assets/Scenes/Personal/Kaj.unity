@@ -343,7 +343,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbb79237ebf69874982f40e848181f49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonitorAudio
-  codeButtonManager: {fileID: 1686089393}
   correctSFX: {fileID: 8300000, guid: 33792159a7880454d8b9a8b845d22be3, type: 3}
   wrongSFX: {fileID: 8300000, guid: 8f81e2b28818efe43853c63a73b46e88, type: 3}
   pressSFX: {fileID: 8300000, guid: 2e810e5ca570f894c843072c18069d85, type: 3}
@@ -1095,18 +1094,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 76806864}
-        m_TargetAssemblyTypeName: MonitorAudio, Assembly-CSharp
-        m_MethodName: PressSound
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1686089393}
         m_TargetAssemblyTypeName: CodeButtonManager, Assembly-CSharp
         m_MethodName: PressNumber
@@ -1578,18 +1565,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 76806864}
-        m_TargetAssemblyTypeName: MonitorAudio, Assembly-CSharp
-        m_MethodName: PressSound
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &478923663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1979,18 +1954,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 76806864}
-        m_TargetAssemblyTypeName: MonitorAudio, Assembly-CSharp
-        m_MethodName: PressSound
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1686089393}
         m_TargetAssemblyTypeName: CodeButtonManager, Assembly-CSharp
         m_MethodName: PressNumber
@@ -2398,18 +2361,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 76806864}
-        m_TargetAssemblyTypeName: MonitorAudio, Assembly-CSharp
-        m_MethodName: PressSound
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1686089393}
         m_TargetAssemblyTypeName: CodeButtonManager, Assembly-CSharp
         m_MethodName: PressNumber
@@ -2543,18 +2494,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 76806864}
-        m_TargetAssemblyTypeName: MonitorAudio, Assembly-CSharp
-        m_MethodName: PressSound
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1686089393}
         m_TargetAssemblyTypeName: CodeButtonManager, Assembly-CSharp
         m_MethodName: PressNumber
@@ -3383,18 +3322,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 76806864}
-        m_TargetAssemblyTypeName: MonitorAudio, Assembly-CSharp
-        m_MethodName: PressSound
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1686089393}
         m_TargetAssemblyTypeName: CodeButtonManager, Assembly-CSharp
         m_MethodName: PressNumber
@@ -3647,18 +3574,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 76806864}
-        m_TargetAssemblyTypeName: MonitorAudio, Assembly-CSharp
-        m_MethodName: PressSound
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1686089393}
         m_TargetAssemblyTypeName: CodeButtonManager, Assembly-CSharp
         m_MethodName: PressNumber
@@ -4191,18 +4106,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 76806864}
-        m_TargetAssemblyTypeName: MonitorAudio, Assembly-CSharp
-        m_MethodName: PressSound
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1686089393}
         m_TargetAssemblyTypeName: CodeButtonManager, Assembly-CSharp
         m_MethodName: PressNumber
@@ -4849,6 +4752,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CodeButtonManager
   codeCrackerScript: {fileID: 551821834}
   currentInput: 
+  monitorAudio: {fileID: 76806864}
   OnCodeCorrect:
     m_PersistentCalls:
       m_Calls:
@@ -5731,18 +5635,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 76806864}
-        m_TargetAssemblyTypeName: MonitorAudio, Assembly-CSharp
-        m_MethodName: PressSound
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1686089393}
         m_TargetAssemblyTypeName: CodeButtonManager, Assembly-CSharp
         m_MethodName: PressNumber
@@ -6153,18 +6045,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 76806864}
-        m_TargetAssemblyTypeName: MonitorAudio, Assembly-CSharp
-        m_MethodName: PressSound
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1686089393}
         m_TargetAssemblyTypeName: CodeButtonManager, Assembly-CSharp
         m_MethodName: PressNumber
@@ -6298,18 +6178,6 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 76806864}
-        m_TargetAssemblyTypeName: MonitorAudio, Assembly-CSharp
-        m_MethodName: PressSound
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 1686089393}
         m_TargetAssemblyTypeName: CodeButtonManager, Assembly-CSharp
         m_MethodName: PressNumber

@@ -7,6 +7,7 @@ public class CodeButtonManager : MonoBehaviour
     [Header("Code Settings")]
     [SerializeField] private CodeCrackerScript codeCrackerScript;
     public string currentInput = "";
+    [SerializeField] private MonitorAudio monitorAudio;
 
     [Header("Events")]
     public UnityEvent OnCodeCorrect;
@@ -16,7 +17,8 @@ public class CodeButtonManager : MonoBehaviour
     {
         if (!codeCrackerScript.AcceptsInput) return;
         if (currentInput.Length >= 4) return;
-
+        
+        monitorAudio.PressSound();
         currentInput += digit;
         Debug.Log("Current Input: " + currentInput);
     }
@@ -52,6 +54,7 @@ public class CodeButtonManager : MonoBehaviour
     {
         if (currentInput.Length >= 1)
         {
+            monitorAudio.PressSound();
             currentInput = currentInput.Substring(0, currentInput.Length - 1);
             Debug.Log("Current Input: " + currentInput);
         }
