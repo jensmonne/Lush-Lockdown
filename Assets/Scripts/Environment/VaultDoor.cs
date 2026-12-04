@@ -40,7 +40,7 @@ public class VaultDoor : MonoBehaviour
 
     public void OpenVault()
     {
-        vaultAudio.OpeningVault();
+        if (vaultAudio != null) vaultAudio.OpeningVault();
         SetTargetAngle(rotationAngle);
     }
 

@@ -45,7 +45,7 @@ public static class DebugActions
     public static string GetVaultCode()
     {
         if (codeCracker == null) codeCracker = Object.FindAnyObjectByType<CodeCrackerScript>();
-        return codeCracker != null ? $"Vault code: {codeCracker.Code:D4}" : "Vault code: no code cracker in scene";
+        return codeCracker != null ? $"Vault code: {codeCracker.Code}" : "Vault code: no code cracker in scene";
     }
 
     public static string GetPuzzleProgress()
