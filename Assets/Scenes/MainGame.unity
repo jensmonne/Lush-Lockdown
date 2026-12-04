@@ -247,6 +247,82 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47ee74b9c60e682589953465f8eb7e53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OOBGuard
+--- !u!1 &79847368
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 79847369}
+  - component: {fileID: 79847370}
+  - component: {fileID: 79847371}
+  m_Layer: 0
+  m_Name: Cicuitmanager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &79847369
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 79847368}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -6.66036, y: 0, z: 1.65728}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1489592303}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &79847370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 79847368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85b4fefd30632794ebf3de549ebaca73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CircuitManager
+  puzzleId: puzzle
+  hintSettings: {fileID: 0}
+  hintMonitor: {fileID: 0}
+  bus: {fileID: 0}
+  IsCompleted: 0
+  allRings: []
+  currentAttempts: 0
+  gridGenerator: {fileID: 1489592302}
+  visualController: {fileID: 0}
+  shockHandler: {fileID: 0}
+  plantDamage: 25
+  puzzle: {fileID: 79847371}
+--- !u!114 &79847371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 79847368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5257c1883fa4c04caba75bbc5d9a3be3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Puzzle
+  puzzleName: 
+  onUnlocked:
+    m_PersistentCalls:
+      m_Calls: []
+  onSolved:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &97415126
 GameObject:
   m_ObjectHideFlags: 0
@@ -720,13 +796,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb5132b2df42a364a96483fcc3a95d71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CodeCrackerScript
-  codeLength: 4
-  fixedCode: 
+  codeCanvas: {fileID: 0}
   vaultDoor: {fileID: 0}
   puzzle: {fileID: 0}
-  onCracked:
-    m_PersistentCalls:
-      m_Calls: []
+  Code: 0
 --- !u!4 &681224601
 Transform:
   m_ObjectHideFlags: 0
@@ -1413,12 +1486,12 @@ MonoBehaviour:
   gridParent: {fileID: 1489592303}
   startPointPrefab: {fileID: 1464275829}
   endPointPrefab: {fileID: 1090567924}
-  ringPrefab: {fileID: 451537848}
-  gridSlotPrefab: {fileID: 451537848}
+  ringPrefab: {fileID: 4201323730272216450, guid: 8576e5892ae77644dac5583fc13407d1, type: 3}
+  gridSlotPrefab: {fileID: 4714258341732225190, guid: 4d41dfb5ee24ed84ead1d38075fd7107, type: 3}
   columns: 7
   rows: 5
-  spacing: 1.5
-  tileScale: 0.8
+  spacing: 0.25
+  tileScale: 0.1
   useExampleLayout: 1
   minPathLength: 6
   minStartEndDistance: 3
@@ -1429,7 +1502,7 @@ MonoBehaviour:
   weightT: 2
   weightCross: 1
   invertRotation: 0
-  plantPrefab: {fileID: 451537848}
+  plantPrefab: {fileID: 0}
   plantCount: 2
   startPorts: 00000000010000000200000003000000i
   endPorts: 00000000010000000200000003000000i
@@ -1441,15 +1514,16 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1489592301}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.43109, y: -0, z: -2.53945}
+  m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
+  m_LocalPosition: {x: 1.332, y: 2.06, z: -0.26}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1464275830}
   - {fileID: 1090567925}
+  - {fileID: 79847369}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!1001 &1597463578
 PrefabInstance:
   m_ObjectHideFlags: 0
