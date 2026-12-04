@@ -1,55 +1,83 @@
-using System.Text;
+using System.Collections.Generic;
 using UnityEngine;
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
+using UnityEngine.UI;
 
-// Debug helper: shows the current Simon Says sequence and whether the puzzle is solved.
-// Scene view: a label above this object (Gizmos must be on).
-// Game view: text in the top-left corner (not visible inside a headset).
-public class SimonDebugOverlay : MonoBehaviour
+// Shows the whole Simon Says sequence as a row of coloured UI Images
+// on your own World Space canvas. Colours only, no text.
+public class SimonDisplay : MonoBehaviour
 {
     [SerializeField] private SimonSequence sequence;
-    [SerializeField] private MiniGame game; // drag the SimonSaysMiniGame object here
-    [SerializeField] private Vector3 labelOffset = new Vector3(0f, 0.5f, 0f);
+    [SerializeField] private RectTransform container; // empty object on your canvas
+    [SerializeField] private Image imagePrefab;       // simple UI Image prefab
 
+    [Header("Layout (used when the container has no Layout Group)")]
+    [SerializeField] private float imageSize = 100f;
+    [SerializeField] private float spacing = 20f;
 
-    private string Describe()
+    private readonly List<Image> images = new List<Image>();
+    private readonly List<Color> shown = new List<Color>();
+
+    private void Update()
     {
-        if (sequence == null) return "no SimonSequence assigned";
-        if (sequence.Length == 0) return "(empty)";
+        if (sequence == null || container == null || imagePrefab == null) return;
 
-        var sb = new StringBuilder();
+        var current = new List<Color>(sequence.Length);
         for (int i = 0; i < sequence.Length; i++)
+            current.Add(ToColor(sequence.ColourAt(i)));
+
+        if (SameAsShown(current)) return;
+
+        shown.Clear();
+        shown.AddRange(current);
+
+        while (images.Count < current.Count)
+            images.Add(Instantiate(imagePrefab, container));
+
+        bool manualLayout = container.GetComponent<LayoutGroup>() == null;
+        float step = imageSize + spacing;
+        float startX = -(current.Count - 1) * step * 0.5f; // centre the row
+
+        for (int i = 0; i < images.Count; i++)
         {
-            if (i > 0) sb.Append("  >  ");
-            sb.Append(sequence.ColourAt(i));
+            bool used = i < current.Count;
+            images[i].gameObject.SetActive(used);
+            if (!used) continue;
+
+            images[i].color = current[i];
+
+            if (manualLayout)
+            {
+                var rt = images[i].rectTransform;
+                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.sizeDelta = new Vector2(imageSize, imageSize);
+                rt.anchoredPosition = new Vector2(startX + i * step, 0f);
+            }
         }
-        return sb.ToString();
     }
 
-    private string Status()
+    private bool SameAsShown(List<Color> current)
     {
-        if (game == null) return "";
-
-        string roundText = "";
-        if (game is SimonSaysMiniGame simon)
-            roundText = $"Round {simon.Round}/{simon.TargetRounds}   ";
-
-        return $"   |   {roundText}Solved: {game.IsSolved}   Attempts: {game.Attempts}";
+        if (current.Count != shown.Count) return false;
+        for (int i = 0; i < current.Count; i++)
+            if (current[i] != shown[i]) return false;
+        return true;
     }
 
-    private void OnGUI()
+    private static Color ToColor(object value)
     {
-        var style = new GUIStyle(GUI.skin.label) { fontSize = 22 };
-        GUI.Label(new Rect(10, 10, 1400, 40), "Simon Says: " + Describe() + Status(), style);
-    }
+        if (value is Color color) return color;
 
-#if UNITY_EDITOR
-    private void OnDrawGizmos()
-    {
-        if (!Application.isPlaying) return;
-        Handles.Label(transform.position + labelOffset, "Simon Says: " + Describe() + Status());
+        switch (value.ToString().ToLowerInvariant())
+        {
+            case "red": return Color.red;
+            case "green": return Color.green;
+            case "blue": return Color.blue;
+            case "yellow": return Color.yellow;
+            case "orange": return new Color(1f, 0.5f, 0f);
+            case "purple": return new Color(0.6f, 0.2f, 0.8f);
+            case "white": return Color.white;
+            default: return Color.gray;
+        }
     }
-#endif
 }

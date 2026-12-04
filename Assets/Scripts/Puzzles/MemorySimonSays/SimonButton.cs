@@ -3,7 +3,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
-// XRI 3.x: also add  using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class SimonButton : MonoBehaviour
 {
@@ -18,6 +17,10 @@ public class SimonButton : MonoBehaviour
     [SerializeField] private float pressDepth = 0.04f;   // metres the cap sinks (local -Y)
     [SerializeField] private float pressHoldMs = 400f;   // how long a player press stays lit
     [SerializeField] private float litIntensity = 2f;
+
+    [Header("Sequence playback")]
+    [SerializeField] private bool showSequenceOnButton = false; // false = buttons stay dark while the game plays the sequence
+    [SerializeField] private bool lightOnPlayerPress = true;    // feedback when the player presses the button
 
     [Header("Debug")]
     [SerializeField] private bool debugLog = true; // turn off once it works
@@ -96,19 +99,27 @@ public class SimonButton : MonoBehaviour
         if (interactable != null) interactable.enabled = on;
     }
 
-    // Light up, push the cap down and play the tone for the given time.
+    // Called by the game script during sequence playback.
+    // Ignored unless 'showSequenceOnButton' is ticked, so the sequence only shows on your canvas.
     public void Flash(float ms, bool playSound = true)
     {
-        if (debugLog) Debug.Log($"SimonButton {colour}: flash {ms} ms", this);
-        if (flashRoutine != null) StopCoroutine(flashRoutine);
-        flashRoutine = StartCoroutine(FlashRoutine(ms / 1000f, playSound));
+        if (!showSequenceOnButton) return;
+        PlayFlash(ms, playSound);
     }
 
     // Right-click the component header in Play mode -> "Test flash".
     [ContextMenu("Test flash")]
     private void TestFlash()
     {
-        Flash(1000f);
+        PlayFlash(1000f);
+    }
+
+    // Light up, push the cap down and play the tone for the given time.
+    private void PlayFlash(float ms, bool playSound = true)
+    {
+        if (debugLog) Debug.Log($"SimonButton {colour}: flash {ms} ms", this);
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
+        flashRoutine = StartCoroutine(FlashRoutine(ms / 1000f, playSound));
     }
 
     private IEnumerator FlashRoutine(float seconds, bool playSound)
@@ -143,6 +154,6 @@ public class SimonButton : MonoBehaviour
     {
         if (debugLog) Debug.Log($"SimonButton {colour}: selected", this);
         OnPressed?.Invoke(colour);
-        Flash(pressHoldMs);
+        if (lightOnPlayerPress) PlayFlash(pressHoldMs);
     }
 }
