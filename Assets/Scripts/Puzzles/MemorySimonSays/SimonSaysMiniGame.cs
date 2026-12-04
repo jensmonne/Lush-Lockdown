@@ -6,6 +6,11 @@ public class SimonSaysMiniGame : MiniGame
     [SerializeField] private SimonBoard board;
     [SerializeField] private int targetRounds = 5;
 
+    [Header("Puzzle Sequence")]
+    [Tooltip("Optional. Links this minigame to the PuzzleSequenceManager. Found on this GameObject if left empty. " +
+             "With a Puzzle, the game starts when the sequence unlocks it; without one, it starts right away.")]
+    [SerializeField] private Puzzle puzzle;
+
     private int round;
     private int inputIndex;
     private bool acceptingInput;
@@ -18,9 +23,41 @@ public class SimonSaysMiniGame : MiniGame
     {
         BeginPuzzle();
     }
+    private void Awake()
+    {
+        if (puzzle == null) puzzle = GetComponent<Puzzle>();
+        if (puzzle != null) puzzle.Solved += OnPuzzleSolved;
+    }
+
+    private void OnDestroy()
+    {
+        if (puzzle != null) puzzle.Solved -= OnPuzzleSolved;
+        Unsubscribe();
+    }
+
     private void Start()
     {
+        if (puzzle == null)
+        {
+            BeginPuzzle();
+            return;
+        }
+
+        board.SetInputEnabled(false);
+        if (puzzle.IsUnlocked) BeginPuzzle();          // the sequence already reached us
+        else puzzle.onUnlocked.AddListener(OnUnlocked);
+    }
+
+    private void OnUnlocked()
+    {
+        puzzle.onUnlocked.RemoveListener(OnUnlocked);
         BeginPuzzle();
+    }
+
+    // Solved from outside (e.g. the debug "skip puzzle"): stop the game cleanly.
+    private void OnPuzzleSolved(Puzzle solvedPuzzle)
+    {
+        if (!IsSolved) CompletePuzzle();
     }
 
     protected override void BeginPuzzle()
@@ -105,6 +142,8 @@ public class SimonSaysMiniGame : MiniGame
         board.ShowSuccess();
         Debug.Log("Simon Says: puzzle solved.");
         Unsubscribe();
+
+        if (puzzle != null) puzzle.Complete();
     }
 
     private void Unsubscribe()

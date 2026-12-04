@@ -6,6 +6,11 @@ public class CodeCrackerDisplay : MonoBehaviour
     [SerializeField] private TextMeshProUGUI codeText;
     public CodeCrackerScript codeCrackerScript;
    
+    private void Awake()
+    {
+        if (codeCrackerScript == null) codeCrackerScript = FindAnyObjectByType<CodeCrackerScript>();
+    }
+
     private void Update()
     {
         UpdateCode();

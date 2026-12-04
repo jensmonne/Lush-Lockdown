@@ -56,8 +56,18 @@ public class CircuitManager : MiniGame
 
     private void Start()
     {
-        Initializepuzzel();
         GenerateGrid();
+
+        // Without a Puzzle the minigame runs right away. With one, the hint timer only starts
+        // once the sequence unlocks it, so it doesn't fight the other puzzles over the HintMonitor.
+        if (puzzle == null || puzzle.IsUnlocked) Initializepuzzel();
+        else puzzle.onUnlocked.AddListener(OnUnlocked);
+    }
+
+    private void OnUnlocked()
+    {
+        puzzle.onUnlocked.RemoveListener(OnUnlocked);
+        Initializepuzzel();
     }
 
     private void UpdateRingsInteractable()
@@ -143,6 +153,7 @@ public class CircuitManager : MiniGame
 
     public void triggerSuccessState()
     {
+        if (IsCompleted) return;
         IsCompleted = true;
         CompletePuzzle();                  // <- add: stops hints, publishes Solved
         if (visualController != null)

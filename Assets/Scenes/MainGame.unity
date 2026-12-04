@@ -292,7 +292,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85b4fefd30632794ebf3de549ebaca73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CircuitManager
-  puzzleId: puzzle
+  puzzleId: circuit
   hintSettings: {fileID: 0}
   hintMonitor: {fileID: 0}
   bus: {fileID: 0}
@@ -316,7 +316,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5257c1883fa4c04caba75bbc5d9a3be3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puzzle
-  puzzleName: 
+  puzzleName: Circuit
   onUnlocked:
     m_PersistentCalls:
       m_Calls: []
@@ -861,6 +861,7 @@ GameObject:
   m_Component:
   - component: {fileID: 681224601}
   - component: {fileID: 681224600}
+  - component: {fileID: 681224602}
   m_Layer: 0
   m_Name: CodeCrackerScript
   m_TagString: Untagged
@@ -881,8 +882,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CodeCrackerScript
   codeCanvas: {fileID: 0}
-  vaultDoor: {fileID: 0}
-  puzzle: {fileID: 0}
+  vaultDoor: {fileID: 1929714469}
+  puzzle: {fileID: 681224602}
   Code: 0
 --- !u!4 &681224601
 Transform:
@@ -899,6 +900,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &681224602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681224599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5257c1883fa4c04caba75bbc5d9a3be3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Puzzle
+  puzzleName: Code Cracker
+  onUnlocked:
+    m_PersistentCalls:
+      m_Calls: []
+  onSolved:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &876285077
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1055,6 +1075,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5593869516785111039, guid: 53f1b314c92a4f64dad23c495e6f143e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1929714465}
+    - targetCorrespondingSourceObject: {fileID: 5593869516785111039, guid: 53f1b314c92a4f64dad23c495e6f143e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1929714469}
   m_SourcePrefab: {fileID: 100100000, guid: 53f1b314c92a4f64dad23c495e6f143e, type: 3}
 --- !u!1 &876285078 stripped
 GameObject:
@@ -1223,11 +1246,42 @@ PrefabInstance:
       propertyPath: m_Name
       value: Monitor
       objectReference: {fileID: 0}
+    - target: {fileID: 9222905628515641370, guid: 3e64355cd15b7227d987ffb74dfb2986, type: 3}
+      propertyPath: codeCrackerScript
+      value: 
+      objectReference: {fileID: 681224600}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1232313916945638197, guid: 3e64355cd15b7227d987ffb74dfb2986, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1058520878}
   m_SourcePrefab: {fileID: 100100000, guid: 3e64355cd15b7227d987ffb74dfb2986, type: 3}
+--- !u!1 &1058520872 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1232313916945638197, guid: 3e64355cd15b7227d987ffb74dfb2986, type: 3}
+  m_PrefabInstance: {fileID: 974294018}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1058520878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058520872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7951c64acb0fa62458bf30a60089fe2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.UI.TrackedDeviceGraphicRaycaster
+  m_IgnoreReversedGraphics: 0
+  m_CheckFor2DOcclusion: 0
+  m_CheckFor3DOcclusion: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RaycastTriggerInteraction: 1
 --- !u!1 &1090567924
 GameObject:
   m_ObjectHideFlags: 0
@@ -1496,10 +1550,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 035a72c008038bdc497c54c15ea135b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleSequenceManager
-  sequence: []
+  sequence:
+  - {fileID: 79847371}
+  - {fileID: 1899797955}
+  - {fileID: 681224602}
   onComplete:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1929714469}
+        m_TargetAssemblyTypeName: VaultDoor, Assembly-CSharp
+        m_MethodName: OpenVault
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onPuzzleSolved:
     m_PersistentCalls:
       m_Calls: []
@@ -2174,6 +2243,7 @@ GameObject:
   - component: {fileID: 1899797953}
   - component: {fileID: 1899797951}
   - component: {fileID: 1899797952}
+  - component: {fileID: 1899797955}
   m_Layer: 0
   m_Name: manager
   m_TagString: Untagged
@@ -2206,13 +2276,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16d87540556a83c4b959d98627b6011b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimonSaysMiniGame
-  puzzleId: puzzle
+  puzzleId: simon_says
   hintSettings: {fileID: 0}
   hintMonitor: {fileID: 0}
   bus: {fileID: 0}
   sequence: {fileID: 1899797951}
   board: {fileID: 1899797953}
   targetRounds: 5
+  puzzle: {fileID: 1899797955}
 --- !u!114 &1899797953
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2250,6 +2321,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1899797955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1899797950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5257c1883fa4c04caba75bbc5d9a3be3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Puzzle
+  puzzleName: Simon Says
+  onUnlocked:
+    m_PersistentCalls:
+      m_Calls: []
+  onSolved:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1929714464 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5593869516785111039, guid: 53f1b314c92a4f64dad23c495e6f143e, type: 3}
@@ -2276,6 +2366,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 5.7, y: 4, z: 0.05}
   m_Center: {x: -0.8, y: 2, z: 0}
+--- !u!114 &1929714469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929714464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34b66bff68057b840bba3017e4589206, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VaultDoor
+  rotationSpeed: 90
+  rotationAngle: -90
+  vaultAudio: {fileID: 0}
 --- !u!1001 &2054515036
 PrefabInstance:
   m_ObjectHideFlags: 0

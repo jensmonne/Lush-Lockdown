@@ -7,8 +7,11 @@ public class CodeInputDisplay : MonoBehaviour
 
     [SerializeField] private CodeButtonManager codeButtonManager;
 
+    [Tooltip("Shown while the puzzle sequence hasn't reached the keypad yet.")]
+    [SerializeField] private string lockedText = "LOCKED";
+
     void Update()
     {
-        inputText.text = codeButtonManager.currentInput;
+        inputText.text = codeButtonManager.IsLocked ? lockedText : codeButtonManager.currentInput;
     }
 }

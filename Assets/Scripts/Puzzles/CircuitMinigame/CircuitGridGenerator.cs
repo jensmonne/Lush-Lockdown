@@ -124,8 +124,36 @@ public class CircuitGridGenerator : MonoBehaviour
     {
         for (int i = gridParent.childCount - 1; i >= 0; i--)
         {
-            SafeDestroy(gridParent.GetChild(i).gameObject);
+            Transform child = gridParent.GetChild(i);
+            if (IsProtected(child)) continue;
+            SafeDestroy(child.gameObject);
         }
+
+        // Start/End templates that live in the scene (not prefab assets) stay as hidden originals;
+        // the generator shows copies of them instead.
+        HideSceneTemplate(startPointPrefab);
+        HideSceneTemplate(endPointPrefab);
+    }
+
+    // Children of the grid parent that must survive a regenerate: this generator (or the object it sits on),
+    // the CircuitManager, and scene objects used as Start/End templates.
+    private bool IsProtected(Transform child)
+    {
+        if (transform == child || transform.IsChildOf(child)) return true;
+        if (child.GetComponentInChildren<CircuitManager>(true) != null) return true;
+        if (IsTemplate(startPointPrefab, child) || IsTemplate(endPointPrefab, child)) return true;
+        return false;
+    }
+
+    private static bool IsTemplate(GameObject template, Transform child)
+    {
+        return template != null && template.scene.IsValid() &&
+               (template.transform == child || template.transform.IsChildOf(child));
+    }
+
+    private static void HideSceneTemplate(GameObject template)
+    {
+        if (template != null && template.scene.IsValid()) template.SetActive(false);
     }
 
     private void ChooseStartAndEnd(CircuitGridData data)
@@ -291,6 +319,8 @@ public class CircuitGridGenerator : MonoBehaviour
         return ring;
     }
 
+    private bool warnedMissingTwistRing;
+
     // Ensures the ring has the VR rotation movement and that legacy grab components do not cause it to fly away.
     private TwistRing PrepareRing(GameObject obj)
     {
@@ -304,7 +334,13 @@ public class CircuitGridGenerator : MonoBehaviour
         TwistRing ring = obj.GetComponent<TwistRing>();
         if (ring == null)
         {
-            Debug.LogWarning($"De Ring Prefab '{ringPrefab.name}' had geen TwistRing: ik heb hem toegevoegd. Voeg TwistRing zelf toe aan de prefab om dit bericht te verwijderen.");
+            // Warn once instead of once per ring; click the message to select the prefab.
+            if (!warnedMissingTwistRing)
+            {
+                warnedMissingTwistRing = true;
+                Debug.LogWarning($"Ring Prefab '{ringPrefab.name}' has no TwistRing component, so one is added to every ring at runtime. " +
+                                 "Add TwistRing to the prefab itself to remove this warning.", ringPrefab);
+            }
             ring = obj.AddComponent<TwistRing>();
         }
 
@@ -348,6 +384,7 @@ public class CircuitGridGenerator : MonoBehaviour
         }
 
         obj.name = objectName;
+        obj.SetActive(true); // the template may be a hidden scene object
         return obj;
     }
 
