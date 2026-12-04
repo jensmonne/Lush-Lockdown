@@ -5,9 +5,9 @@ using UnityEngine;
 /// Orchestrates the puzzle: starts generation, checks after each rotation whether the puzzle is solved,
 /// and handles success, damage, and feedback. The grid itself is built by CircuitGridGenerator.
 /// </summary>
-public class CircuitManager : MonoBehaviour
+public class CircuitManager : MiniGame
 {
-    [SerializeField] private string puzzleId;
+ 
     [SerializeField] private bool IsCompleted;
     [SerializeField] private List<TwistRing> allRings = new List<TwistRing>();
     [SerializeField] private int currentAttempts;
@@ -22,13 +22,36 @@ public class CircuitManager : MonoBehaviour
     [Header("Plant Hazard")]
     [SerializeField] private int plantDamage = 25;
 
-
+    [Header("Puzzle Sequence")]
+    [Tooltip("Optional. Links this minigame to the PuzzleSequenceManager. Found on this GameObject if left empty.")]
+    [SerializeField] private Puzzle puzzle;
 
     private CircuitGridData grid;
+
+    private bool AcceptsInput => !IsCompleted && (puzzle == null || (puzzle.IsUnlocked && !puzzle.IsSolved));
 
     private void Reset()
     {
         gridGenerator = GetComponent<CircuitGridGenerator>();
+    }
+
+    private void Awake()
+    {
+        if (puzzle == null) puzzle = GetComponent<Puzzle>();
+        if (puzzle != null)
+        {
+            puzzle.onUnlocked.AddListener(UpdateRingsInteractable);
+            puzzle.Solved += OnPuzzleSolved;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (puzzle != null)
+        {
+            puzzle.onUnlocked.RemoveListener(UpdateRingsInteractable);
+            puzzle.Solved -= OnPuzzleSolved;
+        }
     }
 
     private void Start()
@@ -37,11 +60,26 @@ public class CircuitManager : MonoBehaviour
         GenerateGrid();
     }
 
+    private void UpdateRingsInteractable()
+    {
+        bool interactable = AcceptsInput;
+        foreach (TwistRing ring in allRings)
+        {
+            if (ring != null) ring.enabled = interactable;
+        }
+    }
+
+    private void OnPuzzleSolved(Puzzle solvedPuzzle)
+    {
+        if (!IsCompleted) triggerSuccessState();
+        UpdateRingsInteractable();
+    }
+
     public void Initializepuzzel()
     {
-       
         IsCompleted = false;
         currentAttempts = 0;
+        BeginPuzzle();                 // <- add: starts the hint monitor, publishes Started
     }
 
     [ContextMenu("Generate Grid Now")]
@@ -69,6 +107,7 @@ public class CircuitManager : MonoBehaviour
         }
 
         CheckCircuit(true);
+        UpdateRingsInteractable();
     }
 
     private void HandleRingRotated()
@@ -76,6 +115,7 @@ public class CircuitManager : MonoBehaviour
         if (IsCompleted) return;
 
         currentAttempts++;
+        ReportActivity();                  // <- add: the player is busy, so no hint
 
         if (CheckCircuit())
         {
@@ -83,7 +123,6 @@ public class CircuitManager : MonoBehaviour
         }
     }
 
-    //silent = true: no damage/shock (used when generating the grid).
     public bool CheckCircuit(bool silent = false)
     {
         if (grid == null) return false;
@@ -105,11 +144,14 @@ public class CircuitManager : MonoBehaviour
     public void triggerSuccessState()
     {
         IsCompleted = true;
+        CompletePuzzle();                  // <- add: stops hints, publishes Solved
         if (visualController != null)
         {
             visualController.SetPowerActive(true);
             visualController.PlaySparkeffect();
         }
+
+        if (puzzle != null) puzzle.Complete();
     }
 
     public void triggerPenalty()
@@ -124,4 +166,5 @@ public class CircuitManager : MonoBehaviour
             visualController.PlayElectricShockEffect();
         }
     }
+
 }
