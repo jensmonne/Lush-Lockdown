@@ -118,10 +118,10 @@ TextureImporter:
       name: Start and Credits UI_0
       rect:
         serializedVersion: 2
-        x: 78
-        y: 702
-        width: 588
-        height: 306
+        x: 111
+        y: 705
+        width: 519
+        height: 270
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,7 +130,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d3b35f201243d542a0e6e163a3de310
+      spriteID: 083182a2e06eb2441af4f07fefd3b82a
       internalID: 7440274712104588690
       vertices: []
       indices: 
@@ -140,10 +140,10 @@ TextureImporter:
       name: Start and Credits UI_1
       rect:
         serializedVersion: 2
-        x: 690
+        x: 718
         y: 696
-        width: 606
-        height: 312
+        width: 546
+        height: 284
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -152,7 +152,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8e2c100ce15cb8d469ba9f4a6ed6da86
+      spriteID: 5b668073a6d820949b9e557fdb9be476
       internalID: -712129152
       vertices: []
       indices: 
@@ -162,119 +162,9 @@ TextureImporter:
       name: Start and Credits UI_2
       rect:
         serializedVersion: 2
-        x: 924
-        y: 984
-        width: 6
-        height: 12
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5e01716fb67b3d1498911b4ff59e5ee8
-      internalID: -1394230724
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_3
-      rect:
-        serializedVersion: 2
-        x: 942
-        y: 996
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a133298053e6f7f4fb9c3957b3a26aea
-      internalID: -1664186056
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_4
-      rect:
-        serializedVersion: 2
-        x: 966
-        y: 978
-        width: 9
-        height: 30
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ec826ee5b16981a47846bd07c6a330a0
-      internalID: -156804527
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_5
-      rect:
-        serializedVersion: 2
-        x: 1027
-        y: 996
-        width: 11
-        height: 6
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 501cdd78152192c408bd186816e3896a
-      internalID: 673227233
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_6
-      rect:
-        serializedVersion: 2
-        x: 684
-        y: 900
-        width: 30
-        height: 6
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a3925f228d58d2743a8e2e06adf22416
-      internalID: 610987991
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_7
-      rect:
-        serializedVersion: 2
-        x: 1326
+        x: 1355
         y: 712
-        width: 546
+        width: 486
         height: 253
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -284,20 +174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c4753bf17db56ef4797ef18a16b68679
-      internalID: 735911385
+      spriteID: 0efd063b4725f394cbeef666efdb9a42
+      internalID: -1394230724
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Start and Credits UI_8
+      name: Start and Credits UI_3
       rect:
         serializedVersion: 2
-        x: 1320
-        y: 822
-        width: 30
-        height: 66
+        x: 103
+        y: 221
+        width: 504
+        height: 205
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -306,20 +196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a7bece341d7b7dd438bdd92e473a9a52
-      internalID: -2118892608
+      spriteID: 05c772ccc7994d64eab884665b2d14e5
+      internalID: -1664186056
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Start and Credits UI_9
+      name: Start and Credits UI_4
       rect:
         serializedVersion: 2
-        x: 1842
-        y: 858
-        width: 30
-        height: 5
+        x: 672
+        y: 219
+        width: 538
+        height: 221
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -328,173 +218,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb7d87dfb8ae73747b3e2945839c1bdc
-      internalID: -1096199281
+      spriteID: c8b703f1b6a3dcd49b67be5e09e76835
+      internalID: -156804527
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Start and Credits UI_10
+      name: Start and Credits UI_5
       rect:
         serializedVersion: 2
-        x: 1842
-        y: 846
-        width: 30
-        height: 4
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: df9b7674502768c4ab3511ccf7614c3e
-      internalID: 1162574433
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_11
-      rect:
-        serializedVersion: 2
-        x: 1842
-        y: 840
-        width: 30
-        height: 4
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f8a59e8801e602e48bbdda97335d6ec9
-      internalID: -445319696
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_12
-      rect:
-        serializedVersion: 2
-        x: 876
-        y: 690
-        width: 16
-        height: 30
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7439681752ff91e42804fc5ad8ccbfce
-      internalID: 1681196249
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_13
-      rect:
-        serializedVersion: 2
-        x: 893
-        y: 684
-        width: 7
-        height: 31
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7b634697f4ff785469aeae24fe013a2f
-      internalID: 2088981589
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_14
-      rect:
-        serializedVersion: 2
-        x: 72
-        y: 216
-        width: 1170
-        height: 258
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 887f9a813559289439d533b95af96036
-      internalID: 1207547097
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_15
-      rect:
-        serializedVersion: 2
-        x: 1204
-        y: 443
-        width: 8
-        height: 25
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 410519fea9f8fb04db5b5079f83b4f3b
-      internalID: -1043860880
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_16
-      rect:
-        serializedVersion: 2
-        x: 1212
-        y: 411
-        width: 24
-        height: 5
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6590f8b057a577541ada69d2ce257f17
-      internalID: -57095590
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_17
-      rect:
-        serializedVersion: 2
-        x: 1338
+        x: 1343
         y: 240
-        width: 462
+        width: 455
         height: 186
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -504,118 +240,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b97ee914c3abf564e85434f35d681ec6
-      internalID: 1119265312
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_18
-      rect:
-        serializedVersion: 2
-        x: 1212
-        y: 399
-        width: 24
-        height: 4
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 75d0950061910ac4abe771485c065899
-      internalID: 1598871746
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_19
-      rect:
-        serializedVersion: 2
-        x: 1212
-        y: 389
-        width: 24
-        height: 6
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a4e4005a03158f44888ec4504968e3e5
-      internalID: -1555212722
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_20
-      rect:
-        serializedVersion: 2
-        x: 1212
-        y: 306
-        width: 30
-        height: 42
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 067c871bbfa453d48a671428e9cdf2db
-      internalID: 792369173
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_21
-      rect:
-        serializedVersion: 2
-        x: 1824
-        y: 318
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1bf88f735f07b51419ba6978153a87d4
-      internalID: -1778364172
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Start and Credits UI_22
-      rect:
-        serializedVersion: 2
-        x: 1308
-        y: 270
-        width: 30
-        height: 30
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e8f147d42116dac4cb8ab8588e38162a
-      internalID: 2056626592
+      spriteID: a4a12fc4d30cea24cbc27574ab8662cf
+      internalID: 673227233
       vertices: []
       indices: 
       edges: []
@@ -640,27 +266,10 @@ TextureImporter:
     nameFileIdTable:
       Start and Credits UI_0: 7440274712104588690
       Start and Credits UI_1: -712129152
-      Start and Credits UI_10: 1162574433
-      Start and Credits UI_11: -445319696
-      Start and Credits UI_12: 1681196249
-      Start and Credits UI_13: 2088981589
-      Start and Credits UI_14: 1207547097
-      Start and Credits UI_15: -1043860880
-      Start and Credits UI_16: -57095590
-      Start and Credits UI_17: 1119265312
-      Start and Credits UI_18: 1598871746
-      Start and Credits UI_19: -1555212722
       Start and Credits UI_2: -1394230724
-      Start and Credits UI_20: 792369173
-      Start and Credits UI_21: -1778364172
-      Start and Credits UI_22: 2056626592
       Start and Credits UI_3: -1664186056
       Start and Credits UI_4: -156804527
       Start and Credits UI_5: 673227233
-      Start and Credits UI_6: 610987991
-      Start and Credits UI_7: 735911385
-      Start and Credits UI_8: -2118892608
-      Start and Credits UI_9: -1096199281
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
