@@ -1,38 +1,26 @@
 using UnityEngine;
 
+/// <summary>
+/// One-shot sounds for the player: hurt, choking and death.
+/// </summary>
 public class PlayerSounds : MonoBehaviour
 {
     [SerializeField] private AudioClip deathSFX;
     [SerializeField] private AudioClip hurtSFX;
     [SerializeField] private AudioClip chokingSFX;
-    public void DeathSFX()
+
+    public void DeathSFX() => Play(deathSFX);
+    public void HurtSFX() => Play(hurtSFX);
+    public void ChokingSFX() => Play(chokingSFX);
+
+    // A temporary AudioSource per sound, so sounds can overlap and each one cleans itself up.
+    private void Play(AudioClip clip)
     {
-        if (deathSFX == null) return;
+        if (clip == null) return;
 
         AudioSource tempSource = gameObject.AddComponent<AudioSource>();
-        tempSource.clip = deathSFX;
+        tempSource.clip = clip;
         tempSource.Play();
-        Destroy(tempSource, deathSFX.length);
+        Destroy(tempSource, clip.length);
     }
-
-    public void HurtSFX()
-    {
-        if (hurtSFX == null) return;
-
-        AudioSource tempSource = gameObject.AddComponent<AudioSource>();
-        tempSource.clip = hurtSFX;
-        tempSource.Play();
-        Destroy(tempSource, hurtSFX.length);
-    }
-
-    public void ChokingSFX()
-    {
-        if (chokingSFX == null) return;
-
-        AudioSource tempSource = gameObject.AddComponent<AudioSource>();
-        tempSource.clip = chokingSFX;
-        tempSource.Play();
-        Destroy(tempSource, chokingSFX.length);
-    }
-
 }

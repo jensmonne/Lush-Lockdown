@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static PuzzelEvent;
 
 [CreateAssetMenu(menuName = "Narration/Clue Table")]
 public class ClueTable : ScriptableObject

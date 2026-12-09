@@ -5,13 +5,15 @@ using UnityEngine.Rendering.Universal;
 
 public class HealthScript : MonoBehaviour
 {
-    [SerializeField] PlayerSounds playerSounds;
+    [SerializeField] private PlayerSounds playerSounds;
     [SerializeField] private Volume volume;
 
     [SerializeField] private float flashDuration = 0.5f;
     private float deathPostExposure = -15f;
 
-    private bool _isDead = false;
+    private bool _isDead;
+
+    public bool IsDead => _isDead;
     private Vignette _vignette;
     private ColorAdjustments _colorAdjustments;
 
@@ -24,13 +26,13 @@ public class HealthScript : MonoBehaviour
     private void Awake()
     {
         if (volume == null) volume = GetComponent<Volume>();
+        if (playerSounds == null) playerSounds = GetComponent<PlayerSounds>();
 
-        if (volume != null && volume.profile != null)
-        {
-            volume.profile.TryGet(out _vignette);
-            volume.profile.TryGet(out _colorAdjustments);
-        }
-        if (volume != null && volume.profile != null && volume.profile.TryGet(out liftGammaGain))
+        if (volume == null || volume.profile == null) return;
+
+        volume.profile.TryGet(out _vignette);
+        volume.profile.TryGet(out _colorAdjustments);
+        if (volume.profile.TryGet(out liftGammaGain))
         {
             liftGammaGain.lift.overrideState = true;
             liftGammaGain.gamma.overrideState = true;
@@ -43,7 +45,8 @@ public class HealthScript : MonoBehaviour
     {
         if (_isDead) return;
         _isDead = true;
-        playerSounds.DeathSFX();
+        if (flashRoutine != null) StopCoroutine(flashRoutine); // don't let a hurt flash fade over the blackout
+        if (playerSounds != null) playerSounds.DeathSFX();
         Debug.Log("Player died!");
 
         if (_vignette != null)
@@ -62,7 +65,8 @@ public class HealthScript : MonoBehaviour
 
     public void Hurt()
     {
-        playerSounds.HurtSFX();
+        if (_isDead) return;
+        if (playerSounds != null) playerSounds.HurtSFX();
         StartRedFlash();
     }
 

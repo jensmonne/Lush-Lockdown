@@ -1,11 +1,9 @@
-using UnityEngine;
-
-public class PuzzelEvent : MonoBehaviour
+/// <summary>
+/// What happened in a puzzle. Published on the GameEventBus so narration can react to it.
+/// </summary>
+public enum PuzzleEvent
 {
-    public enum PuzzleEvent
-    {
-        Started,
-        Solved,
-        Penalty
-    }
+    Started,
+    Solved,
+    Penalty
 }

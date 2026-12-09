@@ -1,7 +1,7 @@
 using System.Threading.Tasks;
 using UnityEngine;
 
-public class LocalTTSEngine : MonoBehaviour, TTSEngine
+public class LocalTTSEngine : MonoBehaviour, ITTSEngine
 {
     [SerializeField] private string modelPath;
 

@@ -100,7 +100,7 @@ public class TwistRing : XRSimpleInteractable
         currentAngle = startRingAngle;
         isTwisting = true;
 
-        if (logDebug) Debug.Log($"[TwistRing] {name} grabbed (start {startRingAngle:0}°)", this);
+        if (logDebug) Debug.Log($"[TwistRing] {name} grabbed (start {startRingAngle:0}Â°)", this);
     }
 
     protected override void OnSelectExited(SelectExitEventArgs args)
@@ -114,7 +114,7 @@ public class TwistRing : XRSimpleInteractable
         float snapped = Mathf.Round(currentAngle / 90f) * 90f;
         bool changed = Mathf.Abs(Mathf.DeltaAngle(snapped, startRingAngle)) > 1f;
 
-        if (logDebug) Debug.Log($"[TwistRing] {name} released at {currentAngle:0}° -> {snapped:0}° (changed: {changed})", this);
+        if (logDebug) Debug.Log($"[TwistRing] {name} released at {currentAngle:0}Â° -> {snapped:0}Â° (changed: {changed})", this);
 
         //If the object is just being disabled or destroyed (e.g., during regeneration), do not animate it anymore.
         if (!isActiveAndEnabled)

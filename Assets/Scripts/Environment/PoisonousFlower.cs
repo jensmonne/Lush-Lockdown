@@ -3,9 +3,14 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
+/// <summary>
+/// Standing near the flower poisons the player: the vignette closes in over countdownDuration seconds,
+/// then the player dies. Stepping away lets the timer recover over recoveryDuration seconds.
+/// </summary>
 public class PoisonousFlower : MonoBehaviour
 {
-    [SerializeField] HealthScript healthScript;
+    [Tooltip("Found in the scene if left empty.")]
+    [SerializeField] private HealthScript healthScript;
     [SerializeField] private Volume volume;
     [SerializeField] private float countdownDuration = 5f;
     [SerializeField] private float recoveryDuration = 5f;
@@ -16,7 +21,6 @@ public class PoisonousFlower : MonoBehaviour
     [SerializeField] private float maxIntensity = 0.75f;
 
     private Vignette _vignette;
-    private ColorAdjustments _colorAdjustments;
     private Coroutine _timerCoroutine;
     private float _remainingTime;
     private bool _isInside;
@@ -24,28 +28,15 @@ public class PoisonousFlower : MonoBehaviour
 
     private void Awake()
     {
-        if (volume == null)
-        {
-            volume = GetComponent<Volume>();
-        }
+        if (volume == null) volume = GetComponent<Volume>();
+        if (healthScript == null) healthScript = FindAnyObjectByType<HealthScript>();
 
         _remainingTime = countdownDuration;
 
         if (volume != null && volume.profile != null)
         {
-            if (!volume.profile.TryGet(out _vignette))
-            {
-                Debug.LogWarning("Vignette override not found on the Volume profile.");
-            }
-            else
-            {
-                UpdateVignetteFromRemainingTime();
-            }
-
-            if (!volume.profile.TryGet(out _colorAdjustments))
-            {
-                Debug.LogWarning("Color Adjustments override not found on the Volume profile—add it to the Volume for full blackout.");
-            }
+            if (volume.profile.TryGet(out _vignette)) UpdateVignetteFromRemainingTime();
+            else Debug.LogWarning("PoisonousFlower: no Vignette override on the Volume profile, so there is no poison effect.", this);
         }
     }
 
@@ -62,7 +53,6 @@ public class PoisonousFlower : MonoBehaviour
         if (_isDead || !other.CompareTag(playerTag)) return;
 
         _isInside = false;
-        Debug.Log("Left hitbox; recovering...");
         RestartTimerLoop();
     }
 
@@ -84,12 +74,12 @@ public class PoisonousFlower : MonoBehaviour
             {
                 _remainingTime = Mathf.Max(0f, _remainingTime - Time.deltaTime);
                 UpdateVignetteFromRemainingTime();
-                Debug.Log($"Dying in {_remainingTime:F1}s...");
 
                 if (_remainingTime <= 0f)
                 {
                     _timerCoroutine = null;
-                    healthScript.Death();
+                    _isDead = true;
+                    if (healthScript != null) healthScript.Death();
                     yield break;
                 }
             }

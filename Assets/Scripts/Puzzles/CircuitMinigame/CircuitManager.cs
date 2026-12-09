@@ -7,7 +7,6 @@ using UnityEngine;
 /// </summary>
 public class CircuitManager : MiniGame
 {
- 
     [SerializeField] private bool IsCompleted;
     [SerializeField] private List<TwistRing> allRings = new List<TwistRing>();
     [SerializeField] private int currentAttempts;
@@ -60,14 +59,14 @@ public class CircuitManager : MiniGame
 
         // Without a Puzzle the minigame runs right away. With one, the hint timer only starts
         // once the sequence unlocks it, so it doesn't fight the other puzzles over the HintMonitor.
-        if (puzzle == null || puzzle.IsUnlocked) Initializepuzzel();
+        if (puzzle == null || puzzle.IsUnlocked) InitializePuzzle();
         else puzzle.onUnlocked.AddListener(OnUnlocked);
     }
 
     private void OnUnlocked()
     {
         puzzle.onUnlocked.RemoveListener(OnUnlocked);
-        Initializepuzzel();
+        InitializePuzzle();
     }
 
     private void UpdateRingsInteractable()
@@ -81,15 +80,15 @@ public class CircuitManager : MiniGame
 
     private void OnPuzzleSolved(Puzzle solvedPuzzle)
     {
-        if (!IsCompleted) triggerSuccessState();
+        if (!IsCompleted) TriggerSuccessState();
         UpdateRingsInteractable();
     }
 
-    public void Initializepuzzel()
+    public void InitializePuzzle()
     {
         IsCompleted = false;
         currentAttempts = 0;
-        BeginPuzzle();                 // <- add: starts the hint monitor, publishes Started
+        BeginPuzzle(); // starts the hint monitor and publishes Started
     }
 
     [ContextMenu("Generate Grid Now")]
@@ -98,7 +97,7 @@ public class CircuitManager : MiniGame
         if (gridGenerator == null) gridGenerator = GetComponent<CircuitGridGenerator>();
         if (gridGenerator == null)
         {
-            Debug.LogError("ERROR: No CircuitGridGenerator assigned. Add the component to this object or drag it into 'Grid Generator'.");
+            Debug.LogError("CircuitManager: no CircuitGridGenerator assigned. Add the component to this object or drag it into 'Grid Generator'.", this);
             return;
         }
 
@@ -125,11 +124,11 @@ public class CircuitManager : MiniGame
         if (IsCompleted) return;
 
         currentAttempts++;
-        ReportActivity();                  // <- add: the player is busy, so no hint
+        ReportActivity(); // the player is busy, so no hint
 
         if (CheckCircuit())
         {
-            triggerSuccessState();
+            TriggerSuccessState();
         }
     }
 
@@ -137,45 +136,45 @@ public class CircuitManager : MiniGame
     {
         if (grid == null) return false;
 
+        plantHitThisCheck = false;
         HashSet<TwistRing> poweredRings = new HashSet<TwistRing>();
         bool reachedEnd = grid.Trace(poweredRings, silent ? (System.Action)null : OnPlantTouched);
         grid.ApplyPower(poweredRings);
         return reachedEnd;
     }
 
+    private bool plantHitThisCheck;
+
+    // Called by the trace for every plant the power runs into.
     private void OnPlantTouched()
     {
-        if (shockHandler != null)
-        {
-            shockHandler.TakeDamageAndShock(plantDamage);
-        }
+        if (shockHandler != null) shockHandler.TakeDamageAndShock(plantDamage);
+
+        // Several plants on one path still count as one mistake.
+        if (plantHitThisCheck) return;
+        plantHitThisCheck = true;
+        TriggerPenalty();
     }
 
-    public void triggerSuccessState()
+    public void TriggerSuccessState()
     {
         if (IsCompleted) return;
         IsCompleted = true;
-        CompletePuzzle();                  // <- add: stops hints, publishes Solved
+        CompletePuzzle(); // stops hints and publishes Solved
         if (visualController != null)
         {
             visualController.SetPowerActive(true);
-            visualController.PlaySparkeffect();
+            visualController.PlaySparkEffect();
         }
 
         if (puzzle != null) puzzle.Complete();
     }
 
-    public void triggerPenalty()
+    // A wrong move (power into a plant): shock feedback, and it counts as a failed attempt for the hints.
+    public void TriggerPenalty()
     {
-        Debug.Log("Somethings wrong");
-        if (shockHandler != null)
-        {
-            shockHandler.ApplySchockFeedback();
-        }
-        if (visualController != null)
-        {
-            visualController.PlayElectricShockEffect();
-        }
+        ReportFailedAttempt();
+        if (shockHandler != null) shockHandler.ApplyShockFeedback();
+        if (visualController != null) visualController.PlayElectricShockEffect();
     }
-
 }

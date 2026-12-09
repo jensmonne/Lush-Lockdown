@@ -1,52 +1,42 @@
 using UnityEngine;
-using UnityEngine.Rendering;
-using UnityEngine.Rendering.Universal;
 
+/// <summary>
+/// A live wire: the first touch hurts the player, the second one kills them.
+/// </summary>
 public class WireHazard : MonoBehaviour
 {
+    [Tooltip("Found in the scene if left empty.")]
     [SerializeField] private HealthScript healthScript;
-    [SerializeField] private Volume volume;
-    //[SerializeField] private float flashDuration = 1f;
-    [SerializeField] private PlayerSounds playerSounds;
     [SerializeField] private AudioClip shockSFX;
+    [SerializeField] private string playerTag = "Player";
+    [Tooltip("Touches that are allowed before the next one kills the player.")]
+    [SerializeField] private int hitsBeforeDeath = 1;
 
     private int hitCounter;
-    private LiftGammaGain liftGammaGain;
-    private Coroutine flashRoutine;
 
-    private static readonly Vector4 Neutral = new Vector4(1f, 1f, 1f, 0f);
-    private static readonly Vector4 RedShift = new Vector4(1.35f, 0.7f, 0.7f, 0f);
+    private void Awake()
+    {
+        if (healthScript == null) healthScript = FindAnyObjectByType<HealthScript>();
+        if (healthScript == null) Debug.LogWarning("WireHazard: no HealthScript in the scene, touching the wire does nothing.", this);
+    }
 
     private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log("Touched: " + collision.gameObject.name);
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            HitWire();
-        }
+        if (collision.gameObject.CompareTag(playerTag)) HitWire();
     }
 
     private void HitWire()
     {
+        if (healthScript == null) return;
+
         hitCounter++;
-        if (hitCounter >= 2)
+        if (hitCounter > hitsBeforeDeath)
         {
             healthScript.Death();
+            return;
         }
-        else
-        {
-            ShockSFX();
-            healthScript.Hurt();
-        }
-    } 
 
-    private void ShockSFX()
-    {
-        if (shockSFX == null) return;
-
-        AudioSource tempSource = gameObject.AddComponent<AudioSource>();
-        tempSource.clip = shockSFX;
-        tempSource.Play();
-        Destroy(tempSource, shockSFX.length);
+        if (shockSFX != null) AudioSource.PlayClipAtPoint(shockSFX, transform.position);
+        healthScript.Hurt();
     }
 }

@@ -48,37 +48,37 @@ public class CircuitGridGenerator : MonoBehaviour
     [SerializeField]
     private List<PortDirection> startPorts = new List<PortDirection>
     {
-        PortDirection.Noord, PortDirection.Oost, PortDirection.Zuid, PortDirection.West
+        PortDirection.North, PortDirection.East, PortDirection.South, PortDirection.West
     };
     [SerializeField]
     private List<PortDirection> endPorts = new List<PortDirection>
     {
-        PortDirection.Noord, PortDirection.Oost, PortDirection.Zuid, PortDirection.West
+        PortDirection.North, PortDirection.East, PortDirection.South, PortDirection.West
     };
     /// <summary>Builds a new grid and returns the data. Returns null if something is missing..</summary>
     public CircuitGridData Generate()
     {
         if (gridParent == null)
         {
-            Debug.LogError("ERROR: Grid Parent is not assigned in the Inspector of CircuitGridGenerator!");
+            Debug.LogError("CircuitGridGenerator: Grid Parent is not assigned in the Inspector.", this);
             return null;
         }
 
         if (ringPrefab == null)
         {
-            Debug.LogError("ERROR: Ring Prefab is not assigned in the Inspector of CircuitGridGenerator!");
+            Debug.LogError("CircuitGridGenerator: Ring Prefab is not assigned in the Inspector.", this);
             return null;
         }
 
         if (columns * rows < 3)
         {
-            Debug.LogError("Grid is too small! Make sure there are at least 3 tiles.");
+            Debug.LogError("CircuitGridGenerator: the grid is too small. Make sure there are at least 3 tiles.", this);
             return null;
         }
 
         if (tileScale > spacing * 0.9f)
         {
-            Debug.LogWarning($"Tile Scale ({tileScale}) is nearly as large as Spacing ({spacing}): tiles will overlap. Increase Spacing or decrease Tile Scale.");
+            Debug.LogWarning($"Tile Scale ({tileScale}) is nearly as large as Spacing ({spacing}): tiles will overlap. Increase Spacing or decrease Tile Scale.", this);
         }
 
         ClearGrid();

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static PuzzelEvent;
 
 public delegate void PuzzleHandler(string puzzleId, PuzzleEvent evt);
 

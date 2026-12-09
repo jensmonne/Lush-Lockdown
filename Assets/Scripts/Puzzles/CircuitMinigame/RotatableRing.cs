@@ -2,27 +2,31 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
-public enum PortDirection { Noord, Oost, Zuid, West }
-
+/// <summary>
+/// Older grab-to-rotate ring (XRGrabInteractable). The circuit puzzle now uses TwistRing; this one is kept for the test prefabs.
+/// </summary>
 public class RotatableRing : MonoBehaviour
 {
     [SerializeField] private float CurrentAngle;
-    [SerializeField] private float TargetSnapAngel;
+    [FormerlySerializedAs("TargetSnapAngel")]
+    [SerializeField] private float TargetSnapAngle;
     [SerializeField] private List<PortDirection> RingPorts = new List<PortDirection>();
     [SerializeField] private bool isBeingHeld;
 
     public bool IsCorrectAligned { get; set; } = false;
     public event Action OnRingRotated;
 
-    [Header("VR Grab Rotatie")]
+    [Header("VR Grab Rotation")]
     [SerializeField] private float grabStartStepAngle = 90f; 
     [SerializeField] private float dragRotationSpeed = 120f;
 
-    [Header("Winnende Instelling")]
+    [Header("Winning Setting")]
+    [Tooltip("The angle at which this ring counts as correctly aligned.")]
     [SerializeField] private float targetCorrectAngle = 90f; 
     [Header("Grid Snap Point")]
     [SerializeField] private Vector3 snapPointLocalPosition;
@@ -33,6 +37,10 @@ public class RotatableRing : MonoBehaviour
     [SerializeField] private Color normalColor = Color.white;
     [SerializeField] private Color poweredColor = new Color(0.2f, 1f, 0.85f);
     [SerializeField] private float emissionIntensity = 2f;
+
+    [Header("Debug")]
+    [Tooltip("Logs to the Console when the ring is grabbed, released and snapped.")]
+    [SerializeField] private bool logDebug = false;
 
     private Renderer[] cachedRenderers;
     private MaterialPropertyBlock propBlock;
@@ -131,7 +139,7 @@ public class RotatableRing : MonoBehaviour
     public void OnGrabStart()
     {
         isBeingHeld = true;
-        Debug.Log("Ring is grabbed and starts rotating.");
+        if (logDebug) Debug.Log("Ring is grabbed and starts rotating.", this);
 
         if (Mathf.Abs(grabStartStepAngle) > 0.01f)
         {
@@ -142,14 +150,14 @@ public class RotatableRing : MonoBehaviour
     public void OnGrabEnd()
     {
         isBeingHeld = false;
-        Debug.Log("Ring released; now snapping to the nearest 90 degrees.");
+        if (logDebug) Debug.Log("Ring released; now snapping to the nearest 90 degrees.", this);
 
         SnapAndCheck();
     }
 
-    public void RotateRing(float deltaAngel)
+    public void RotateRing(float deltaAngle)
     {
-        CurrentAngle += deltaAngel;
+        CurrentAngle += deltaAngle;
         transform.localRotation = Quaternion.Euler(0f, 0f, CurrentAngle);
 
         if (hasSnapPoint)
@@ -169,8 +177,8 @@ public class RotatableRing : MonoBehaviour
         yield return null;
 
         CurrentAngle = transform.localEulerAngles.z;
-        TargetSnapAngel = Mathf.Round(CurrentAngle / 90f) * 90f;
-        CurrentAngle = (TargetSnapAngel % 360f + 360f) % 360f;
+        TargetSnapAngle = Mathf.Round(CurrentAngle / 90f) * 90f;
+        CurrentAngle = (TargetSnapAngle % 360f + 360f) % 360f;
 
         transform.localRotation = Quaternion.Euler(0f, 0f, CurrentAngle);
 
@@ -184,7 +192,7 @@ public class RotatableRing : MonoBehaviour
 
         OnRingRotated?.Invoke();
 
-        Debug.Log($"Ring spun to {CurrentAngle}° at snap point {transform.localPosition} | Correctly aligned: {IsCorrectAligned}");
+        if (logDebug) Debug.Log($"Ring spun to {CurrentAngle}Â° at snap point {transform.localPosition} | Correctly aligned: {IsCorrectAligned}", this);
     }
     public void SnapToNearest90()
     {
@@ -197,7 +205,7 @@ public class RotatableRing : MonoBehaviour
     }
     public List<PortDirection> GetPortDirections()
     {
-        // We create a new list for the rotated gates.
+        // A new list for the rotated ports.
         List<PortDirection> rotatedPorts = new List<PortDirection>();
 
         // Calculate how many 90-degree steps the ring has rotated (0, 1, 2, or 3).
@@ -205,7 +213,7 @@ public class RotatableRing : MonoBehaviour
 
         foreach (PortDirection originalPort in RingPorts)
         {
-            // Add the rotation steps to the original port and wrap it to stay within 0–3 (North, East, South, West).
+            // Add the rotation steps to the original port and wrap it to stay within 0â€“3 (North, East, South, West).
             int newPortIndex = ((int)originalPort + rotationSteps) % 4;
             rotatedPorts.Add((PortDirection)newPortIndex);
         }

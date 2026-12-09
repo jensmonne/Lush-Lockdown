@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
 
 public class CreditsButton : MonoBehaviour
@@ -17,23 +16,18 @@ public class CreditsButton : MonoBehaviour
         PressReturn();
     }
 
-    public void PressCredits()
+    public void PressCredits() => ShowCredits(true);
+
+    public void PressReturn() => ShowCredits(false);
+
+    // Credits and the menu buttons are never visible at the same time.
+    private void ShowCredits(bool show)
     {
-            creditsButton.SetActive(false);
-            startButton.SetActive(false);
+        creditsButton.SetActive(!show);
+        startButton.SetActive(!show);
 
-            ReturnButton.SetActive(true);
-            DevText.SetActive(true);
-            ArtText.SetActive(true);
-    }
-    public void PressReturn()
-    {
-        ReturnButton.SetActive(false);
-        DevText.SetActive(false);
-        ArtText.SetActive(false);
-
-        creditsButton.SetActive(true);
-        startButton.SetActive(true);
-
+        ReturnButton.SetActive(show);
+        DevText.SetActive(show);
+        ArtText.SetActive(show);
     }
 }

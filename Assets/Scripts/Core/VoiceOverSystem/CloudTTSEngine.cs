@@ -1,7 +1,7 @@
 using System.Threading.Tasks;
 using UnityEngine;
 
-public class CloudTTSEngine : MonoBehaviour, TTSEngine
+public class CloudTTSEngine : MonoBehaviour, ITTSEngine
 {
     [SerializeField] private string apiKey;
 

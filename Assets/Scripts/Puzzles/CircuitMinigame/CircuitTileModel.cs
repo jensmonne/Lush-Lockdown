@@ -13,24 +13,24 @@ public static class CircuitTileModel
 {
     public static readonly PortDirection[] AllDirections =
     {
-        PortDirection.Noord, PortDirection.Oost, PortDirection.Zuid, PortDirection.West
+        PortDirection.North, PortDirection.East, PortDirection.South, PortDirection.West
     };
 
     // Counter-clockwise order (matching a positive Z rotation in Unity)
     private static readonly PortDirection[] CcwOrder =
     {
-        PortDirection.Noord, PortDirection.West, PortDirection.Zuid, PortDirection.Oost
+        PortDirection.North, PortDirection.West, PortDirection.South, PortDirection.East
     };
 
     public static List<PortDirection> BasePorts(TileShape s)
     {
         switch (s)
         {
-            case TileShape.Cap: return new List<PortDirection> { PortDirection.Noord };
-            case TileShape.Straight: return new List<PortDirection> { PortDirection.Noord, PortDirection.Zuid };
-            case TileShape.Corner: return new List<PortDirection> { PortDirection.Noord, PortDirection.Oost };
-            case TileShape.T: return new List<PortDirection> { PortDirection.Noord, PortDirection.Oost, PortDirection.West };
-            default: return new List<PortDirection> { PortDirection.Noord, PortDirection.Oost, PortDirection.Zuid, PortDirection.West };
+            case TileShape.Cap: return new List<PortDirection> { PortDirection.North };
+            case TileShape.Straight: return new List<PortDirection> { PortDirection.North, PortDirection.South };
+            case TileShape.Corner: return new List<PortDirection> { PortDirection.North, PortDirection.East };
+            case TileShape.T: return new List<PortDirection> { PortDirection.North, PortDirection.East, PortDirection.West };
+            default: return new List<PortDirection> { PortDirection.North, PortDirection.East, PortDirection.South, PortDirection.West };
         }
     }
 
@@ -69,9 +69,9 @@ public static class CircuitTileModel
     {
         switch (dir)
         {
-            case PortDirection.Noord: return new Vector2Int(p.x, p.y - 1);
-            case PortDirection.Oost: return new Vector2Int(p.x + 1, p.y);
-            case PortDirection.Zuid: return new Vector2Int(p.x, p.y + 1);
+            case PortDirection.North: return new Vector2Int(p.x, p.y - 1);
+            case PortDirection.East: return new Vector2Int(p.x + 1, p.y);
+            case PortDirection.South: return new Vector2Int(p.x, p.y + 1);
             case PortDirection.West: return new Vector2Int(p.x - 1, p.y);
             default: return p;
         }
@@ -81,20 +81,20 @@ public static class CircuitTileModel
     {
         switch (dir)
         {
-            case PortDirection.Noord: return PortDirection.Zuid;
-            case PortDirection.Oost: return PortDirection.West;
-            case PortDirection.Zuid: return PortDirection.Noord;
-            case PortDirection.West: return PortDirection.Oost;
+            case PortDirection.North: return PortDirection.South;
+            case PortDirection.East: return PortDirection.West;
+            case PortDirection.South: return PortDirection.North;
+            case PortDirection.West: return PortDirection.East;
             default: return dir;
         }
     }
 
     public static PortDirection DirectionBetween(Vector2Int a, Vector2Int b)
     {
-        if (b.x > a.x) return PortDirection.Oost;
+        if (b.x > a.x) return PortDirection.East;
         if (b.x < a.x) return PortDirection.West;
-        if (b.y > a.y) return PortDirection.Zuid;
-        return PortDirection.Noord;
+        if (b.y > a.y) return PortDirection.South;
+        return PortDirection.North;
     }
 }
 
@@ -133,7 +133,7 @@ public class CircuitTilePortLines : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void AutoCreate()
     {
-        if (FindFirstObjectByType<CircuitTilePortLines>() != null) return;
+        if (FindAnyObjectByType<CircuitTilePortLines>() != null) return;
         new GameObject("CircuitTilePortLines").AddComponent<CircuitTilePortLines>();
     }
 
@@ -142,7 +142,7 @@ public class CircuitTilePortLines : MonoBehaviour
         if (Time.unscaledTime >= nextSearch)
         {
             nextSearch = Time.unscaledTime + 0.5f;
-            managers = FindObjectsByType<CircuitManager>(FindObjectsSortMode.None);
+            managers = FindObjectsByType<CircuitManager>();
         }
 
         foreach (CircuitManager manager in managers)
