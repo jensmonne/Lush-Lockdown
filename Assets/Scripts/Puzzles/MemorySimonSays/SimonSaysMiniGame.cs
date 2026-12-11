@@ -4,7 +4,7 @@ public class SimonSaysMiniGame : MiniGame
 {
     [SerializeField] private SimonSequence sequence;
     [SerializeField] private SimonBoard board;
-    [SerializeField] private int targetRounds = 5;
+    [SerializeField] private int targetRounds = 4;
 
     [Header("Puzzle Sequence")]
     [Tooltip("Optional. Links this minigame to the PuzzleSequenceManager. Found on this GameObject if left empty. " +
