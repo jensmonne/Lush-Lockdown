@@ -86,6 +86,7 @@ public class SimonSaysMiniGame : MiniGame
         sequence.AddRandom();
         Debug.Log($"Simon Says: round {round}/{targetRounds}, length {sequence.Length}", this);
         PlaySequence();
+       
     }
 
     // Locks input; the board unlocks it and calls HandleSequenceFinished when done.
@@ -120,7 +121,11 @@ public class SimonSaysMiniGame : MiniGame
         if (inputIndex < sequence.Length) return; // keep going
 
         acceptingInput = false;
-        if (round >= targetRounds) CompletePuzzle();
+        if (round >= targetRounds)
+        {
+            CompletePuzzle();
+            AnimationManager.Play($"round {round}");
+        }
         else NextRound();
     }
 
