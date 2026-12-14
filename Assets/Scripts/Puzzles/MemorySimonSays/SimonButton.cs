@@ -1,9 +1,11 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
+[NoAutoStaticsCleanup]
 public class SimonButton : MonoBehaviour
 {
     [Header("Wiring")]

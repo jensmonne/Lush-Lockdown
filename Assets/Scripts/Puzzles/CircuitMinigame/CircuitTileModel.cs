@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 public enum TileShape { Cap, Straight, Corner, T, Cross }
 
@@ -9,6 +10,7 @@ public enum TileShape { Cap, Straight, Corner, T, Cross }
 /// Everything about tile shape and rotation, and directions on the grid.
 /// No scene dependencies; shared by the generator and the manager.
 /// </summary>
+[NoAutoStaticsCleanup]
 public static class CircuitTileModel
 {
     public static readonly PortDirection[] AllDirections =
@@ -105,6 +107,7 @@ public static class CircuitTileModel
 /// finds the CircuitManager(s), and reads each grid's tile shapes. The lines use the same
 /// GetStep / RotatedPorts logic as the puzzle, so they show the ports the game counts.
 /// </summary>
+[NoAutoStaticsCleanup]
 public class CircuitTilePortLines : MonoBehaviour
 {
     // ---- Settings: edit here ----
