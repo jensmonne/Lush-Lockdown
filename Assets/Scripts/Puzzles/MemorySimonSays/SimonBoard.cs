@@ -30,7 +30,7 @@ public class SimonBoard : MonoBehaviour
         {
             if (b == null)
             {
-                Debug.LogWarning("SimonBoard: a button slot is empty.", this);
+                Debug.LogWarning("[SimonBoard] A button slot is empty.", this);
                 continue;
             }
             byColour[b.Colour] = b;
@@ -56,7 +56,7 @@ public class SimonBoard : MonoBehaviour
     public void Flash(SimonColour c)
     {
         if (byColour.TryGetValue(c, out SimonButton b)) b.Flash(flashMs);
-        else Debug.LogWarning($"SimonBoard: no button for {c}.", this);
+        else Debug.LogWarning($"[SimonBoard] No button for {c}.", this);
     }
 
     // Lock or unlock all buttons for the player.

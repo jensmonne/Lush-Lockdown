@@ -32,7 +32,7 @@ public class HintMonitor : MonoBehaviour
         hasLastHint = false;
 
         if (settings == null)
-            Debug.LogWarning($"HintMonitor: puzzle '{id}' has no HintSettings, so it gets no hints.", this);
+            Debug.LogWarning($"[HintMonitor] Puzzle '{id}' has no HintSettings, so it gets no hints.", this);
     }
 
     public void StopWatching() => watching = false;

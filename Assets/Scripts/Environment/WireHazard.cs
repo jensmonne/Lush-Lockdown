@@ -17,8 +17,17 @@ public class WireHazard : MonoBehaviour
     private void Awake()
     {
         if (healthScript == null) healthScript = FindAnyObjectByType<HealthScript>();
-        if (healthScript == null) Debug.LogWarning("WireHazard: no HealthScript in the scene, touching the wire does nothing.", this);
+        if (healthScript == null) Debug.LogWarning("[WireHazard] No HealthScript in the scene, touching the wire does nothing.", this);
+        else healthScript.Revived += ResetHits;
     }
+
+    private void OnDestroy()
+    {
+        if (healthScript != null) healthScript.Revived -= ResetHits;
+    }
+
+    // After a respawn the player gets their warning touch again.
+    private void ResetHits() => hitCounter = 0;
 
     private void OnCollisionEnter(Collision collision)
     {

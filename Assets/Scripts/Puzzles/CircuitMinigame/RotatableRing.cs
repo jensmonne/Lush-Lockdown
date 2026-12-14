@@ -139,7 +139,7 @@ public class RotatableRing : MonoBehaviour
     public void OnGrabStart()
     {
         isBeingHeld = true;
-        if (logDebug) Debug.Log("Ring is grabbed and starts rotating.", this);
+        if (logDebug) Debug.Log($"[RotatableRing] {name} grabbed.", this);
 
         if (Mathf.Abs(grabStartStepAngle) > 0.01f)
         {
@@ -150,7 +150,7 @@ public class RotatableRing : MonoBehaviour
     public void OnGrabEnd()
     {
         isBeingHeld = false;
-        if (logDebug) Debug.Log("Ring released; now snapping to the nearest 90 degrees.", this);
+        if (logDebug) Debug.Log($"[RotatableRing] {name} released, snapping to the nearest 90°.", this);
 
         SnapAndCheck();
     }
@@ -192,7 +192,7 @@ public class RotatableRing : MonoBehaviour
 
         OnRingRotated?.Invoke();
 
-        if (logDebug) Debug.Log($"Ring spun to {CurrentAngle}° at snap point {transform.localPosition} | Correctly aligned: {IsCorrectAligned}", this);
+        if (logDebug) Debug.Log($"[RotatableRing] {name} snapped to {CurrentAngle}° (correctly aligned: {IsCorrectAligned}).", this);
     }
     public void SnapToNearest90()
     {

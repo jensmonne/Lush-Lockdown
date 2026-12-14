@@ -22,8 +22,8 @@ public class NarrationManager : MonoBehaviour
         if (monitor == null) monitor = FindAnyObjectByType<HintMonitor>();
         if (bus == null) bus = FindAnyObjectByType<GameEventBus>();
 
-        if (clueTable == null) Debug.LogWarning("NarrationManager: no ClueTable, puzzle events will be silent.", this);
-        if (audioSource == null) Debug.LogError("NarrationManager: no SpatialAudioSource assigned.", this);
+        if (clueTable == null) Debug.LogWarning("[NarrationManager] No ClueTable, puzzle events will be silent.", this);
+        if (audioSource == null) Debug.LogError("[NarrationManager] No SpatialAudioSource assigned, nothing can be played.", this);
     }
 
     private void OnEnable()
@@ -127,7 +127,7 @@ public class NarrationManager : MonoBehaviour
 
             if (next.Clip == null || audioSource == null)
             {
-                Debug.LogWarning($"NarrationManager: cue '{next.name}' has no recording, skipped.", this);
+                Debug.LogWarning($"[NarrationManager] Cue '{next.name}' has no recording, skipped.", this);
                 continue;
             }
 

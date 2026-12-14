@@ -11,12 +11,17 @@ public class Puzzle : MonoBehaviour
 {
     [SerializeField] private string puzzleName;
 
+    [Tooltip("Optional. Where the player respawns after dying once this puzzle is solved. " +
+             "Empty = the spot where the player stood when they solved it.")]
+    [SerializeField] private Transform respawnPoint;
+
     [Tooltip("Called when the sequence reaches this puzzle. Use it to enable the puzzle's objects or interaction.")]
     public UnityEvent onUnlocked;
 
     [Tooltip("Called when this puzzle is solved. Put rewards here: open a door, play a sound, turn on a light.")]
     public UnityEvent onSolved;
 
+    public Transform RespawnPoint => respawnPoint;
     public string PuzzleName => string.IsNullOrEmpty(puzzleName) ? name : puzzleName;
     public bool IsUnlocked { get; private set; }
     public bool IsSolved { get; private set; }
@@ -37,12 +42,12 @@ public class Puzzle : MonoBehaviour
 
         if (!IsUnlocked)
         {
-            Debug.LogWarning($"Puzzle '{PuzzleName}' was solved while still locked. Ignoring it.", this);
+            Debug.LogWarning($"[Puzzle] '{PuzzleName}' was solved while still locked, ignored.", this);
             return;
         }
 
         IsSolved = true;
-        Debug.Log($"Puzzle '{PuzzleName}' solved.", this);
+        Debug.Log($"[Puzzle] '{PuzzleName}' solved.", this);
         onSolved.Invoke();
         Solved?.Invoke(this);
     }

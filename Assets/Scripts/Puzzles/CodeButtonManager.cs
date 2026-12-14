@@ -22,7 +22,7 @@ public class CodeButtonManager : MonoBehaviour
     private void Awake()
     {
         if (codeCrackerScript == null) codeCrackerScript = FindAnyObjectByType<CodeCrackerScript>();
-        if (codeCrackerScript == null) Debug.LogError("CodeButtonManager: no CodeCrackerScript in the scene.", this);
+        if (codeCrackerScript == null) Debug.LogError("[CodeButtonManager] No CodeCrackerScript in the scene, the keypad does nothing.", this);
 
         if (monitorAudio == null) monitorAudio = GetComponentInParent<MonitorAudio>();
 
@@ -52,7 +52,6 @@ public class CodeButtonManager : MonoBehaviour
 
         if (monitorAudio != null) monitorAudio.PressSound();
         currentInput += digit;
-        Debug.Log("Current Input: " + currentInput);
     }
 
     public void EnterInput()
@@ -62,7 +61,6 @@ public class CodeButtonManager : MonoBehaviour
         {
             if (currentInput == codeCrackerScript.Code.ToString("D4"))
             {
-                Debug.Log("Access Granted!");
                 // Nothing wired in the Inspector (e.g. the Monitor prefab): do the default reaction.
                 if (OnCodeCorrect.GetPersistentEventCount() == 0)
                 {
@@ -76,7 +74,7 @@ public class CodeButtonManager : MonoBehaviour
             }
             else
             {
-                Debug.Log("Wrong Code! Resetting...");
+                Debug.Log($"[CodeButtonManager] Wrong code entered: {currentInput}", this);
                 if (OnCodeWrong.GetPersistentEventCount() == 0 && monitorAudio != null) monitorAudio.WrongSound();
                 PlayerHaptics.Error();
                 OnCodeWrong.Invoke();
@@ -98,7 +96,6 @@ public class CodeButtonManager : MonoBehaviour
         {
             if (monitorAudio != null) monitorAudio.PressSound();
             currentInput = currentInput.Substring(0, currentInput.Length - 1);
-            Debug.Log("Current Input: " + currentInput);
         }
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
@@ -18,7 +19,8 @@ public enum HapticHand { Left, Right, Both }
 /// creates it and finds the controllers' Haptic Impulse Players itself, so no setup is required.
 /// Hover/grab feedback is already done by XRI's Simple Haptic Feedback on the interactors.
 /// </summary>
-public class PlayerHaptics : MonoBehaviour
+[AutoStaticsCleanup]
+public partial class PlayerHaptics : MonoBehaviour
 {
     [Tooltip("Haptic Impulse Player on XR Origin > Camera Offset > Left Controller. Found automatically if empty.")]
     [SerializeField] private HapticImpulsePlayer leftController;
@@ -54,7 +56,7 @@ public class PlayerHaptics : MonoBehaviour
     {
         if (instance != null && instance != this)
         {
-            Debug.LogWarning("PlayerHaptics: there is more than one in the scene, this one is ignored.", this);
+            Debug.LogWarning("[PlayerHaptics] There is more than one in the scene, this one is ignored.", this);
             return;
         }
         instance = this;
@@ -162,6 +164,6 @@ public class PlayerHaptics : MonoBehaviour
         }
 
         if (leftController == null || rightController == null)
-            Debug.LogWarning("PlayerHaptics: could not find both controllers' Haptic Impulse Players. Assign them on the PlayerHaptics component.", this);
+            Debug.LogWarning("[PlayerHaptics] Could not find both controllers' Haptic Impulse Players. Assign them on the PlayerHaptics component.", this);
     }
 }

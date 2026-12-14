@@ -24,7 +24,7 @@ public static partial class DebugActions
     {
         if (SequenceManager == null)
         {
-            Debug.LogWarning("Debug menu: no PuzzleSequenceManager in this scene.");
+            Debug.LogWarning("[DebugActions] Can't skip: no PuzzleSequenceManager in this scene.");
             return;
         }
 
@@ -48,6 +48,12 @@ public static partial class DebugActions
     {
         if (codeCracker == null) codeCracker = Object.FindAnyObjectByType<CodeCrackerScript>();
         return codeCracker != null ? $"Vault code: {codeCracker.Code}" : "Vault code: no code cracker in scene";
+    }
+
+    public static string GetGameTime()
+    {
+        var loop = GameLoop.Current;
+        return loop != null ? $"Time: {GameLoop.FormatTime(loop.ElapsedSeconds)} ({loop.CurrentState})" : "Time: no GameLoop in scene";
     }
 
     public static string GetPuzzleProgress()

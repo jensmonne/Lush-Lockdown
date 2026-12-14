@@ -18,7 +18,7 @@ public static class PuzzleSequenceSetup
     [MenuItem("Tools/Lush Lockdown/Set Up Puzzle Sequence")]
     private static void SetUp()
     {
-        var log = new StringBuilder("Puzzle sequence setup:\n");
+        var log = new StringBuilder("[PuzzleSequenceSetup] Done:\n");
         Undo.SetCurrentGroupName("Set Up Puzzle Sequence");
         int undoGroup = Undo.GetCurrentGroup();
 

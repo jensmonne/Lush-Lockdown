@@ -24,7 +24,7 @@ public class CodeCrackerScript : MonoBehaviour
     public int GenerateRandomCode()
     {
         Code = UnityEngine.Random.Range(0, 10000);
-        Debug.Log(Code.ToString("D4"));
+        Debug.Log($"[CodeCrackerScript] Vault code: {Code:D4}", this);
         return Code;
 
     }
@@ -43,6 +43,6 @@ public class CodeCrackerScript : MonoBehaviour
     private void OpenVault()
     {
         if (vaultDoor != null) vaultDoor.OpenVault();
-        else Debug.LogWarning("CodeCrackerScript: no VaultDoor assigned, nothing to open.", this);
+        else Debug.LogWarning("[CodeCrackerScript] No VaultDoor assigned, nothing to open.", this);
     }
 }

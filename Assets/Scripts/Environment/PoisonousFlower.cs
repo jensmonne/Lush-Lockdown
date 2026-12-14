@@ -30,14 +30,31 @@ public class PoisonousFlower : MonoBehaviour
     {
         if (volume == null) volume = GetComponent<Volume>();
         if (healthScript == null) healthScript = FindAnyObjectByType<HealthScript>();
+        if (healthScript != null) healthScript.Revived += ResetFlower;
 
         _remainingTime = countdownDuration;
 
         if (volume != null && volume.profile != null)
         {
             if (volume.profile.TryGet(out _vignette)) UpdateVignetteFromRemainingTime();
-            else Debug.LogWarning("PoisonousFlower: no Vignette override on the Volume profile, so there is no poison effect.", this);
+            else Debug.LogWarning("[PoisonousFlower] No Vignette override on the Volume profile, so there is no poison effect.", this);
         }
+    }
+
+    private void OnDestroy()
+    {
+        if (healthScript != null) healthScript.Revived -= ResetFlower;
+    }
+
+    // After a respawn the player starts fresh: full timer, no poison vignette.
+    private void ResetFlower()
+    {
+        if (_timerCoroutine != null) StopCoroutine(_timerCoroutine);
+        _timerCoroutine = null;
+        _isDead = false;
+        _isInside = false;
+        _remainingTime = countdownDuration;
+        UpdateVignetteFromRemainingTime();
     }
 
     private void OnTriggerEnter(Collider other)

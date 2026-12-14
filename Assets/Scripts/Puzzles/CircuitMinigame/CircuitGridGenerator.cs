@@ -60,25 +60,25 @@ public class CircuitGridGenerator : MonoBehaviour
     {
         if (gridParent == null)
         {
-            Debug.LogError("CircuitGridGenerator: Grid Parent is not assigned in the Inspector.", this);
+            Debug.LogError("[CircuitGridGenerator] Grid Parent is not assigned in the Inspector.", this);
             return null;
         }
 
         if (ringPrefab == null)
         {
-            Debug.LogError("CircuitGridGenerator: Ring Prefab is not assigned in the Inspector.", this);
+            Debug.LogError("[CircuitGridGenerator] Ring Prefab is not assigned in the Inspector.", this);
             return null;
         }
 
         if (columns * rows < 3)
         {
-            Debug.LogError("CircuitGridGenerator: the grid is too small. Make sure there are at least 3 tiles.", this);
+            Debug.LogError("[CircuitGridGenerator] The grid is too small. Make sure there are at least 3 tiles.", this);
             return null;
         }
 
         if (tileScale > spacing * 0.9f)
         {
-            Debug.LogWarning($"Tile Scale ({tileScale}) is nearly as large as Spacing ({spacing}): tiles will overlap. Increase Spacing or decrease Tile Scale.", this);
+            Debug.LogWarning($"[CircuitGridGenerator] Tile Scale ({tileScale}) is nearly as large as Spacing ({spacing}): tiles will overlap. Increase Spacing or decrease Tile Scale.", this);
         }
 
         ClearGrid();
@@ -338,7 +338,7 @@ public class CircuitGridGenerator : MonoBehaviour
             if (!warnedMissingTwistRing)
             {
                 warnedMissingTwistRing = true;
-                Debug.LogWarning($"Ring Prefab '{ringPrefab.name}' has no TwistRing component, so one is added to every ring at runtime. " +
+                Debug.LogWarning($"[CircuitGridGenerator] Ring Prefab '{ringPrefab.name}' has no TwistRing component, so one is added to every ring at runtime. " +
                                  "Add TwistRing to the prefab itself to remove this warning.", ringPrefab);
             }
             ring = obj.AddComponent<TwistRing>();

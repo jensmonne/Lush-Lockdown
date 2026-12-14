@@ -24,9 +24,6 @@ public class SimonButton : MonoBehaviour
     [SerializeField] private bool showSequenceOnButton = false; // false = buttons stay dark while the game plays the sequence
     [SerializeField] private bool lightOnPlayerPress = true;    // feedback when the player presses the button
 
-    [Header("Debug")]
-    [SerializeField] private bool debugLog = true; // turn off once it works
-
     public event Action<SimonColour> OnPressed;
     public SimonColour Colour => colour;
 
@@ -53,7 +50,7 @@ public class SimonButton : MonoBehaviour
 
         if (glow == null)
         {
-            Debug.LogError("SimonButton: no Renderer found. Assign 'glow'.", this);
+            Debug.LogError($"[SimonButton] {colour}: no Renderer found, so the button can't light up. Assign 'Glow'.", this);
             return;
         }
 
@@ -73,11 +70,6 @@ public class SimonButton : MonoBehaviour
         mat.EnableKeyword("_EMISSION");
         mat.globalIlluminationFlags &= ~MaterialGlobalIlluminationFlags.EmissiveIsBlack;
 
-        if (debugLog)
-        {
-            Debug.Log($"SimonButton {colour}: material '{mat.name}', shader '{mat.shader.name}', " +
-                      $"emission={mat.HasProperty(EmissionId)}", this);
-        }
         SetLit(false);
     }
 
@@ -119,7 +111,6 @@ public class SimonButton : MonoBehaviour
     // Light up, push the cap down and play the tone for the given time.
     private void PlayFlash(float ms, bool playSound = true)
     {
-        if (debugLog) Debug.Log($"SimonButton {colour}: flash {ms} ms", this);
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(FlashRoutine(ms / 1000f, playSound));
     }
@@ -154,7 +145,6 @@ public class SimonButton : MonoBehaviour
 
     private void HandleSelect(SelectEnterEventArgs args)
     {
-        if (debugLog) Debug.Log($"SimonButton {colour}: selected", this);
         OnPressed?.Invoke(colour);
         if (lightOnPlayerPress) PlayFlash(pressHoldMs);
     }

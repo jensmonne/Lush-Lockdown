@@ -161,7 +161,7 @@ public class CircuitTilePortLines : MonoBehaviour
                 if (!warned)
                 {
                     warned = true;
-                    Debug.LogWarning("CircuitTilePortLines: could not read 'shapes' from the circuit grid data, so no port lines are drawn.");
+                    Debug.LogWarning("[CircuitTilePortLines] Could not read 'shapes' from the circuit grid data, so no port lines are drawn.");
                 }
                 continue;
             }

@@ -16,7 +16,7 @@ using UnityEngine.XR.Interaction.Toolkit.UI;
 public class DebugMenu : MonoBehaviour
 {
     private const float PanelWidth = 400f;
-    private const float PanelHeight = 450f;
+    private const float PanelHeight = 480f;
     private const float PanelScale = 0.0005f;
     private const float HeightAboveController = 0.15f;
     private const float InfoRefreshInterval = 0.25f;
@@ -71,7 +71,7 @@ public class DebugMenu : MonoBehaviour
         nextInfoRefresh = Time.unscaledTime + InfoRefreshInterval;
 
         float fps = smoothedDeltaTime > 0f ? 1f / smoothedDeltaTime : 0f;
-        infoText.text = $"{fps:0} FPS  ({smoothedDeltaTime * 1000f:0.0} ms)\n{DebugActions.GetPuzzleProgress()}\n{DebugActions.GetVaultCode()}";
+        infoText.text = $"{fps:0} FPS  ({smoothedDeltaTime * 1000f:0.0} ms)\n{DebugActions.GetPuzzleProgress()}\n{DebugActions.GetGameTime()}\n{DebugActions.GetVaultCode()}";
     }
 
     private void LateUpdate()
@@ -147,7 +147,7 @@ public class DebugMenu : MonoBehaviour
 
         if (eventSystem.GetComponent<XRUIInputModule>() == null)
         {
-            Debug.LogWarning("Debug menu: the EventSystem has no XR UI Input Module, so controller rays can't press UI buttons.", eventSystem);
+            Debug.LogWarning("[DebugMenu] The EventSystem has no XR UI Input Module, so controller rays can't press UI buttons.", eventSystem);
         }
     }
 
@@ -178,7 +178,7 @@ public class DebugMenu : MonoBehaviour
         layout.childForceExpandHeight = false;
 
         CreateText("Debug Menu", 34, FontStyles.Bold, 44f);
-        infoText = CreateText("", 22, FontStyles.Normal, 100f);
+        infoText = CreateText("", 22, FontStyles.Normal, 130f);
 
         CreateButton("Skip Current Puzzle", DebugActions.SkipCurrentPuzzle);
         CreateButton("Reload Scene", () =>

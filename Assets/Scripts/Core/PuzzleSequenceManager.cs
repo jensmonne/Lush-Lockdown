@@ -33,7 +33,7 @@ public class PuzzleSequenceManager : MonoBehaviour
 
         if (sequence.Count == 0)
         {
-            Debug.LogWarning("PuzzleSequenceManager has no puzzles in its sequence.", this);
+            Debug.LogWarning("[PuzzleSequenceManager] The sequence is empty, there is nothing to solve.", this);
             return;
         }
 
@@ -62,7 +62,7 @@ public class PuzzleSequenceManager : MonoBehaviour
             return;
         }
 
-        Debug.Log("All puzzles solved!", this);
+        Debug.Log("[PuzzleSequenceManager] All puzzles solved.", this);
         onComplete.Invoke();
     }
 
@@ -71,7 +71,7 @@ public class PuzzleSequenceManager : MonoBehaviour
     {
         if (!Application.isPlaying || CurrentPuzzle == null) return;
 
-        Debug.Log($"Skipping puzzle '{CurrentPuzzle.PuzzleName}'.", this);
+        Debug.Log($"[PuzzleSequenceManager] Skipping '{CurrentPuzzle.PuzzleName}' (debug).", this);
         CurrentPuzzle.Complete();
     }
 
@@ -81,7 +81,7 @@ public class PuzzleSequenceManager : MonoBehaviour
         foreach (var puzzle in sequence)
         {
             if (puzzle != null && !seen.Add(puzzle))
-                Debug.LogWarning($"Puzzle '{puzzle.PuzzleName}' is in the sequence more than once.", this);
+                Debug.LogWarning($"[PuzzleSequenceManager] '{puzzle.PuzzleName}' is in the sequence more than once.", this);
         }
     }
 }

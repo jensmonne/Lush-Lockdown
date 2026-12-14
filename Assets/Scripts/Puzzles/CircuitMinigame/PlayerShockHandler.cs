@@ -24,13 +24,24 @@ public class PlayerShockHandler : MonoBehaviour
     [SerializeField] private HealthScript healthScript;
 
     private float lastShockTime = -999f;
+    private int startHealth;
 
     public int PlayerHealth => playerHealth;
 
     private void Awake()
     {
         if (healthScript == null) healthScript = FindAnyObjectByType<HealthScript>();
+        if (healthScript != null) healthScript.Revived += ResetHealth;
+        startHealth = playerHealth;
     }
+
+    private void OnDestroy()
+    {
+        if (healthScript != null) healthScript.Revived -= ResetHealth;
+    }
+
+    // After a respawn the player is back at full health.
+    private void ResetHealth() => playerHealth = startHealth;
 
     public void ApplyShockFeedback()
     {
@@ -59,7 +70,6 @@ public class PlayerShockHandler : MonoBehaviour
             return;
         }
 
-        Debug.Log("PlayerShockHandler: player defeated by shocks.", this);
         if (healthScript != null) healthScript.Death();
     }
 

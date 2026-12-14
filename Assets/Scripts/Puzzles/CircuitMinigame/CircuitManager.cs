@@ -97,7 +97,7 @@ public class CircuitManager : MiniGame
         if (gridGenerator == null) gridGenerator = GetComponent<CircuitGridGenerator>();
         if (gridGenerator == null)
         {
-            Debug.LogError("CircuitManager: no CircuitGridGenerator assigned. Add the component to this object or drag it into 'Grid Generator'.", this);
+            Debug.LogError("[CircuitManager] No CircuitGridGenerator assigned. Add the component to this object or drag it into 'Grid Generator'.", this);
             return;
         }
 

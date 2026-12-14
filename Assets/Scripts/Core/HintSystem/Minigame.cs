@@ -70,7 +70,12 @@ public abstract class MiniGame : MonoBehaviour
         if (hintMonitor == null) hintMonitor = FindAnyObjectByType<HintMonitor>();
         if (bus == null) bus = FindAnyObjectByType<GameEventBus>();
 
-        if (hintMonitor == null) Debug.LogWarning($"{name}: no HintMonitor in the scene, hints are off.", this);
-        if (bus == null) Debug.LogWarning($"{name}: no GameEventBus in the scene, narration events are off.", this);
+        // One line per minigame instead of two: the hint/narration system is optional.
+        if (hintMonitor == null || bus == null)
+        {
+            string missing = hintMonitor == null && bus == null ? "HintMonitor and GameEventBus"
+                           : hintMonitor == null ? "HintMonitor" : "GameEventBus";
+            Debug.LogWarning($"[{GetType().Name}] No {missing} in the scene, so hints/narration are off for '{puzzleId}'.", this);
+        }
     }
 }

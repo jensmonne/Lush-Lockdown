@@ -75,7 +75,6 @@ public class SimonSaysMiniGame : MiniGame
         board.OnSequenceFinished += HandleSequenceFinished;
         board.OnFailFinished += HandleFailFinished;
 
-        Debug.Log($"Simon Says: start, target rounds = {targetRounds}", this);
         NextRound();
     }
 
@@ -84,7 +83,7 @@ public class SimonSaysMiniGame : MiniGame
     {
         round++;
         sequence.AddRandom();
-        Debug.Log($"Simon Says: round {round}/{targetRounds}, length {sequence.Length}", this);
+        Debug.Log($"[SimonSaysMiniGame] Round {round}/{targetRounds}.", this);
         PlaySequence();
     }
 
@@ -141,7 +140,6 @@ public class SimonSaysMiniGame : MiniGame
         acceptingInput = false;
         board.SetInputEnabled(false);
         board.ShowSuccess();
-        Debug.Log("Simon Says: puzzle solved.");
         Unsubscribe();
 
         if (puzzle != null) puzzle.Complete();
