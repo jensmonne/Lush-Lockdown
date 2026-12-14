@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.Scripting.LifecycleManagement;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.Events;
@@ -14,7 +15,8 @@ using UnityEngine.SceneManagement;
 ///             then fade out and go back to the main menu.
 /// Put one in the scene (Systems). Everything it needs is found automatically.
 /// </summary>
-public class GameLoop : MonoBehaviour
+[AutoStaticsCleanup]
+public partial class GameLoop : MonoBehaviour
 {
     public enum State { Playing, Respawning, Won }
 
