@@ -21,6 +21,7 @@ public class ResetScript : MonoBehaviour
     [SerializeField] private float fadeDuration = 2.0f;
     [SerializeField] private float blackExposure = -10f;
     [SerializeField] private PlayerSounds playerSounds;
+    [SerializeField] private HealthScript healthScript;
     private ColorAdjustments _colorAdjustments;
 
     private int deathCount;
@@ -45,9 +46,11 @@ public class ResetScript : MonoBehaviour
     public void Respawn()
     {
         deathCount++;
-        playerSounds.RespawnSFX();
+    
         if (_colorAdjustments != null && deathCount > 0)
         {
+            healthScript.ResetHealth();
+            playerSounds.RespawnSFX();
             StartCoroutine(FadeFromBlack());
 
         }

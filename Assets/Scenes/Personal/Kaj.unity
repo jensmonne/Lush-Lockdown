@@ -502,6 +502,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthScript
   playerSounds: {fileID: 146941694}
+  resetScript: {fileID: 551821836}
   volume: {fileID: 544699155}
   flashDuration: 0.5
 --- !u!114 &146941694
@@ -1860,6 +1861,7 @@ MonoBehaviour:
   fadeDuration: 2
   blackExposure: -10
   playerSounds: {fileID: 146941694}
+  healthScript: {fileID: 146941693}
 --- !u!1 &579378788
 GameObject:
   m_ObjectHideFlags: 0
@@ -5866,7 +5868,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!54 &2000650906
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5889,8 +5891,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0

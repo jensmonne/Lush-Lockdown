@@ -6,6 +6,7 @@ using UnityEngine.Rendering.Universal;
 public class HealthScript : MonoBehaviour
 {
     [SerializeField] private PlayerSounds playerSounds;
+    [SerializeField] private ResetScript resetScript;
     [SerializeField] private Volume volume;
 
     [SerializeField] private float flashDuration = 0.5f;
@@ -19,6 +20,7 @@ public class HealthScript : MonoBehaviour
 
     private LiftGammaGain liftGammaGain;
     private Coroutine flashRoutine;
+    private Coroutine respawnRoutine;
 
     private static readonly Vector4 Neutral = new Vector4(1f, 1f, 1f, 0f);
     private static readonly Vector4 RedShift = new Vector4(1.35f, 0.7f, 0.7f, 0f);
@@ -41,6 +43,38 @@ public class HealthScript : MonoBehaviour
         }
     }
 
+    public void ResetHealth()
+    {
+        _isDead = false;
+
+        if (flashRoutine != null)
+        {
+            StopCoroutine(flashRoutine);
+            flashRoutine = null;
+        }
+
+        if (respawnRoutine != null)
+        {
+            StopCoroutine(respawnRoutine);
+            respawnRoutine = null;
+        }
+
+        if (_vignette != null)
+        {
+            _vignette.intensity.Override(0f);
+            _vignette.smoothness.Override(0.2f);
+            _vignette.color.Override(Color.black);
+        }
+
+        if (_colorAdjustments != null)
+        {
+            _colorAdjustments.colorFilter.Override(Color.white);
+            _colorAdjustments.postExposure.Override(0f);
+        }
+
+        ResetColor();
+    }
+
     public void Death()
     {
         if (_isDead) return;
@@ -61,6 +95,16 @@ public class HealthScript : MonoBehaviour
             _colorAdjustments.colorFilter.Override(Color.black);
             _colorAdjustments.postExposure.Override(deathPostExposure);
         }
+
+        if (respawnRoutine != null) StopCoroutine(respawnRoutine);
+        respawnRoutine = StartCoroutine(RespawnDelay());
+    }
+
+    private IEnumerator RespawnDelay()
+    {
+        yield return new WaitForSeconds(3f);
+        resetScript.Respawn();
+        respawnRoutine = null;
     }
 
     public void Hurt()
@@ -116,5 +160,4 @@ public class HealthScript : MonoBehaviour
         liftGammaGain.gamma.value = Neutral;
         liftGammaGain.gain.value = Neutral;
     }
-
 }

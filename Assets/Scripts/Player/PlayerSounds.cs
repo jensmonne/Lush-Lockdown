@@ -1,8 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// One-shot sounds for the player: hurt, choking and death.
-/// </summary>
 public class PlayerSounds : MonoBehaviour
 {
     [SerializeField] private AudioClip deathSFX;
@@ -13,7 +10,6 @@ public class PlayerSounds : MonoBehaviour
     public void HurtSFX() => Play(hurtSFX);
     public void RespawnSFX() => Play(respawnSFX);
 
-    // A temporary AudioSource per sound, so sounds can overlap and each one cleans itself up.
     private void Play(AudioClip clip)
     {
         if (clip == null) return;
