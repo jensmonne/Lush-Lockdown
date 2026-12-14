@@ -646,15 +646,7 @@ MonoBehaviour:
   - {fileID: -8645983322927597010}
   - {fileID: 90690712102712756}
   - {fileID: -6450536310436789491}
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
   - {fileID: 2154376497374343656}
-=======
-  - {fileID: 2395050638830111745}
->>>>>>> Stashed changes
-=======
-  - {fileID: 2154376497374343656}
->>>>>>> Stashed changes
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0

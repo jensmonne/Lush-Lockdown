@@ -71,10 +71,6 @@ MonoBehaviour:
       - rid: 6588237625532874760
       - rid: 6588237625532874761
       - rid: 6588237625532874762
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
       - rid: 341552616811003904
       - rid: 341552616811003905
       - rid: 341552616811003906
@@ -84,8 +80,6 @@ MonoBehaviour:
       - rid: 341552616811003910
       - rid: 341552616811003911
       - rid: 341552616811003912
-<<<<<<< Updated upstream
-=======
       - rid: 7110825695934152704
       - rid: 7110825695934152705
       - rid: 7110825695934152706
@@ -95,9 +89,6 @@ MonoBehaviour:
       - rid: 7110825695934152710
       - rid: 7110825695934152711
       - rid: 7110825695934152712
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
     m_RuntimeSettings:
       m_List: []
   m_AssetVersion: 14
