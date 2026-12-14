@@ -78,6 +78,7 @@ public class CodeButtonManager : MonoBehaviour
             {
                 Debug.Log("Wrong Code! Resetting...");
                 if (OnCodeWrong.GetPersistentEventCount() == 0 && monitorAudio != null) monitorAudio.WrongSound();
+                PlayerHaptics.Error();
                 OnCodeWrong.Invoke();
                 ResetInput();
             }

@@ -106,6 +106,7 @@ public class SimonSaysMiniGame : MiniGame
         {
             acceptingInput = false;
             ReportFailedAttempt();
+            PlayerHaptics.Error();
             board.ShowFail(); // HandleFailFinished replays the same sequence
             return;
         }
