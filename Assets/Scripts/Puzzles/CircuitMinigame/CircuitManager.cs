@@ -175,6 +175,7 @@ public class CircuitManager : MiniGame
     {
         ReportFailedAttempt();
         if (shockHandler != null) shockHandler.ApplyShockFeedback();
+        else PlayerHaptics.Shock();
         if (visualController != null) visualController.PlayElectricShockEffect();
     }
 }

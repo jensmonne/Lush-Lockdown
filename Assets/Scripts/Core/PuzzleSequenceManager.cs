@@ -53,6 +53,7 @@ public class PuzzleSequenceManager : MonoBehaviour
         if (puzzle != CurrentPuzzle) return;
 
         currentIndex++;
+        PlayerHaptics.Success();
         onPuzzleSolved.Invoke(puzzle);
 
         if (CurrentPuzzle != null)

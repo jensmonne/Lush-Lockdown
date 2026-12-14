@@ -8,9 +8,9 @@ using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 public class PlayerShockHandler : MonoBehaviour
 {
     [Header("UML Attributes - VR Controllers")]
-    [Tooltip("Haptic Impulse Player on XR Origin > Camera Offset > Left Controller")]
+    [Tooltip("Optional. Haptic Impulse Player on XR Origin > Camera Offset > Left Controller. With both empty, PlayerHaptics is used.")]
     [SerializeField] private HapticImpulsePlayer leftController;
-    [Tooltip("Haptic Impulse Player on XR Origin > Camera Offset > Right Controller")]
+    [Tooltip("Optional. Haptic Impulse Player on XR Origin > Camera Offset > Right Controller. With both empty, PlayerHaptics is used.")]
     [SerializeField] private HapticImpulsePlayer rightController;
 
     [Header("UML Attributes - Shock & Damage")]
@@ -34,6 +34,12 @@ public class PlayerShockHandler : MonoBehaviour
 
     public void ApplyShockFeedback()
     {
+        if (leftController == null && rightController == null)
+        {
+            PlayerHaptics.Pulse(HapticHand.Both, shockIntensity, shockDuration);
+            return;
+        }
+
         TriggerHaptic(leftController);
         TriggerHaptic(rightController);
     }
