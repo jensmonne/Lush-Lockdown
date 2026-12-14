@@ -50,9 +50,9 @@ public class ResetScript : MonoBehaviour
         if (_colorAdjustments != null && deathCount > 0)
         {
             healthScript.ResetHealth();
+            ResetWire();
+            ResetFlower();
             playerSounds.RespawnSFX();
-            StartCoroutine(FadeFromBlack());
-
         }
     }
 
@@ -70,16 +70,16 @@ public class ResetScript : MonoBehaviour
         }
 
         _colorAdjustments.postExposure.value = 0f;
-    }
+    } 
 
     public void ResetWire()
     {
-        wireHazard.hitCounter = wireHazard.hitsBeforeDeath;
+        wireHazard.hitCounter = 0;
     }
 
     public void ResetFlower()
     {
-        poisonousFlower._remainingTime = poisonousFlower.countdownDuration;
+        poisonousFlower.ResetFlower();
     }
 
     public void ResetCircuitBoard()

@@ -13,7 +13,6 @@ public class CodeButtonManager : MonoBehaviour
     public UnityEvent OnCodeCorrect;
     public UnityEvent OnCodeWrong;
 
-    /// True while the puzzle sequence hasn't reached the code cracker yet.
     public bool IsLocked => codeCrackerScript != null && codeCrackerScript.IsLocked;
 
     [Tooltip("Hook up child buttons named 0-9, Enter and Backspace in code when they have no OnClick set in the Inspector.")]
@@ -33,7 +32,7 @@ public class CodeButtonManager : MonoBehaviour
     {
         foreach (Button btn in GetComponentsInChildren<Button>(true))
         {
-            if (btn.onClick.GetPersistentEventCount() > 0) continue; // wired in the Inspector
+            if (btn.onClick.GetPersistentEventCount() > 0) continue; 
 
             string buttonName = btn.name.Trim();
             if (buttonName.Length == 1 && char.IsDigit(buttonName[0]))
@@ -63,7 +62,7 @@ public class CodeButtonManager : MonoBehaviour
             if (currentInput == codeCrackerScript.Code.ToString("D4"))
             {
                 Debug.Log("Access Granted!");
-                // Nothing wired in the Inspector (e.g. the Monitor prefab): do the default reaction.
+     
                 if (OnCodeCorrect.GetPersistentEventCount() == 0)
                 {
                     if (monitorAudio != null) monitorAudio.CorrectSound();

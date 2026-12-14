@@ -20,7 +20,6 @@ public class CreditsButton : MonoBehaviour
 
     public void PressReturn() => ShowCredits(false);
 
-    // Credits and the menu buttons are never visible at the same time.
     private void ShowCredits(bool show)
     {
         creditsButton.SetActive(!show);

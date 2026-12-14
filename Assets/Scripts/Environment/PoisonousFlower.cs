@@ -3,10 +3,6 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-/// <summary>
-/// Standing near the flower poisons the player: the vignette closes in over countdownDuration seconds,
-/// then the player dies. Stepping away lets the timer recover over recoveryDuration seconds.
-/// </summary>
 public class PoisonousFlower : MonoBehaviour
 {
     [Tooltip("Found in the scene if left empty.")]
@@ -21,6 +17,7 @@ public class PoisonousFlower : MonoBehaviour
     [SerializeField] private float maxIntensity = 0.75f;
 
     private Vignette _vignette;
+    private Collider _triggerCollider;
     private Coroutine _timerCoroutine;
     public float _remainingTime;
     private bool _isInside;
@@ -30,6 +27,7 @@ public class PoisonousFlower : MonoBehaviour
     {
         if (volume == null) volume = GetComponent<Volume>();
         if (healthScript == null) healthScript = FindAnyObjectByType<HealthScript>();
+        if (_triggerCollider == null) _triggerCollider = GetComponent<Collider>();
 
         _remainingTime = countdownDuration;
 
@@ -38,6 +36,44 @@ public class PoisonousFlower : MonoBehaviour
             if (volume.profile.TryGet(out _vignette)) UpdateVignetteFromRemainingTime();
             else Debug.LogWarning("PoisonousFlower: no Vignette override on the Volume profile, so there is no poison effect.", this);
         }
+    }
+
+    public void ResetFlower()
+    {
+        if (_timerCoroutine != null)
+        {
+            StopCoroutine(_timerCoroutine);
+            _timerCoroutine = null;
+        }
+
+        _isDead = false;
+        _isInside = IsPlayerCurrentlyInside();
+        _remainingTime = countdownDuration;
+        UpdateVignetteFromRemainingTime();
+
+        if (_isInside)
+        {
+            RestartTimerLoop();
+        }
+    }
+
+    private bool IsPlayerCurrentlyInside()
+    {
+        if (_triggerCollider == null) _triggerCollider = GetComponent<Collider>();
+        if (_triggerCollider == null) return false;
+
+        Bounds bounds = _triggerCollider.bounds;
+        Collider[] hits = Physics.OverlapBox(bounds.center, bounds.extents, Quaternion.identity);
+
+        for (int i = 0; i < hits.Length; i++)
+        {
+            if (hits[i] != null && hits[i].CompareTag(playerTag))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void OnTriggerEnter(Collider other)

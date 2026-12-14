@@ -79,7 +79,7 @@ public class HealthScript : MonoBehaviour
     {
         if (_isDead) return;
         _isDead = true;
-        if (flashRoutine != null) StopCoroutine(flashRoutine); // don't let a hurt flash fade over the blackout
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
         if (playerSounds != null) playerSounds.DeathSFX();
         Debug.Log("Player died!");
 

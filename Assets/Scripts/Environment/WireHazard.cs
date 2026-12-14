@@ -1,8 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// A live wire: the first touch hurts the player, the second one kills them.
-/// </summary>
 public class WireHazard : MonoBehaviour
 {
     [Tooltip("Found in the scene if left empty.")]
