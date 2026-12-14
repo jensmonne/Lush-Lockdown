@@ -10,9 +10,9 @@ public class WireHazard : MonoBehaviour
     [SerializeField] private AudioClip shockSFX;
     [SerializeField] private string playerTag = "Player";
     [Tooltip("Touches that are allowed before the next one kills the player.")]
-    [SerializeField] private int hitsBeforeDeath = 1;
+    [SerializeField] public int hitsBeforeDeath = 1;
 
-    private int hitCounter;
+    public int hitCounter;
 
     private void Awake()
     {

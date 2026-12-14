@@ -7,11 +7,11 @@ public class PlayerSounds : MonoBehaviour
 {
     [SerializeField] private AudioClip deathSFX;
     [SerializeField] private AudioClip hurtSFX;
-    [SerializeField] private AudioClip chokingSFX;
+    [SerializeField] private AudioClip respawnSFX;
 
     public void DeathSFX() => Play(deathSFX);
     public void HurtSFX() => Play(hurtSFX);
-    public void ChokingSFX() => Play(chokingSFX);
+    public void RespawnSFX() => Play(respawnSFX);
 
     // A temporary AudioSource per sound, so sounds can overlap and each one cleans itself up.
     private void Play(AudioClip clip)

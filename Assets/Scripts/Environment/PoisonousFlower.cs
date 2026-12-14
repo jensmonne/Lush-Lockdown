@@ -12,7 +12,7 @@ public class PoisonousFlower : MonoBehaviour
     [Tooltip("Found in the scene if left empty.")]
     [SerializeField] private HealthScript healthScript;
     [SerializeField] private Volume volume;
-    [SerializeField] private float countdownDuration = 5f;
+    [SerializeField] public float countdownDuration = 5f;
     [SerializeField] private float recoveryDuration = 5f;
     [SerializeField] private string playerTag = "Player";
 
@@ -22,7 +22,7 @@ public class PoisonousFlower : MonoBehaviour
 
     private Vignette _vignette;
     private Coroutine _timerCoroutine;
-    private float _remainingTime;
+    public float _remainingTime;
     private bool _isInside;
     private bool _isDead;
 

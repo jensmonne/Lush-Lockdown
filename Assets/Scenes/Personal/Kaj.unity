@@ -518,7 +518,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSounds
   deathSFX: {fileID: 8300000, guid: ad59bb6041e24d449b65d89a86454520, type: 3}
   hurtSFX: {fileID: 8300000, guid: 338ceef5fc6bffd46aaaea8840212504, type: 3}
-  chokingSFX: {fileID: 8300000, guid: 5c33deda15f4e41419493bfa5269ba9d, type: 3}
+  respawnSFX: {fileID: 8300000, guid: 062b4a424c2941d48b7ce0b2b30c911c, type: 3}
 --- !u!1 &174552216
 GameObject:
   m_ObjectHideFlags: 0
@@ -737,6 +737,7 @@ MonoBehaviour:
   playerTag: Player
   startIntensity: 0
   maxIntensity: 1
+  _remainingTime: 0
 --- !u!1 &331795477
 GameObject:
   m_ObjectHideFlags: 0
@@ -1799,6 +1800,7 @@ GameObject:
   m_Component:
   - component: {fileID: 551821835}
   - component: {fileID: 551821834}
+  - component: {fileID: 551821836}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -1820,6 +1822,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CodeCrackerScript
   codeCanvas: {fileID: 331795477}
   vaultDoor: {fileID: 949395555}
+  puzzle: {fileID: 0}
   Code: 1234
 --- !u!4 &551821835
 Transform:
@@ -1836,6 +1839,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &551821836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 551821833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b5cd68f59646074ab4d00eb53ecc935, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResetScript
+  wireHazard: {fileID: 1812362555}
+  poisonousFlower: {fileID: 256173466}
+  codeCrackerScript: {fileID: 551821834}
+  simonSaysMinigame: {fileID: 0}
+  circuitManager: {fileID: 0}
+  volume: {fileID: 544699155}
+  fadeDuration: 2
+  blackExposure: -10
+  playerSounds: {fileID: 146941694}
 --- !u!1 &579378788
 GameObject:
   m_ObjectHideFlags: 0
@@ -3117,7 +3141,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34b66bff68057b840bba3017e4589206, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VaultDoor
-  vault: {fileID: 949395553}
   rotationSpeed: 20
   rotationAngle: -90
   vaultAudio: {fileID: 1410986922}
@@ -3491,6 +3514,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CodeInputDisplay
   inputText: {fileID: 1472709054}
   codeButtonManager: {fileID: 1686089393}
+  lockedText: LOCKED
 --- !u!1 &1265171136
 GameObject:
   m_ObjectHideFlags: 0
@@ -4807,6 +4831,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  autoWireButtons: 1
 --- !u!1 &1715003607
 GameObject:
   m_ObjectHideFlags: 0
@@ -5299,10 +5324,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WireHazard
   healthScript: {fileID: 146941693}
-  volume: {fileID: 544699155}
-  flashDuration: 1
-  playerSounds: {fileID: 146941694}
   shockSFX: {fileID: 8300000, guid: 0363cc716327022419737d3aaf1721ae, type: 3}
+  playerTag: Player
+  hitsBeforeDeath: 1
+  hitCounter: 0
 --- !u!1 &1828371677
 GameObject:
   m_ObjectHideFlags: 0
