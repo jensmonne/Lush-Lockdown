@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 /// <summary>
 /// Visual feedback for the circuit puzzle: glowing cables when powered, sparks on success, a shock effect on a mistake.
 /// </summary>
+[NoAutoStaticsCleanup]
 public class CircuitVisualController : MonoBehaviour
 {
     private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");

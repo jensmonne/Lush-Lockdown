@@ -1,8 +1,10 @@
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 using System.Collections;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
+[NoAutoStaticsCleanup]
 public class HealthScript : MonoBehaviour
 {
     [SerializeField] private PlayerSounds playerSounds;

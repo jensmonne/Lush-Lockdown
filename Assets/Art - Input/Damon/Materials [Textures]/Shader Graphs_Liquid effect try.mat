@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
-  version: 10
+  version: 11
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -62,10 +62,12 @@ Material:
     - _QueueOffset: 0
     - _RotX: 1
     - _RotZ: 0
+    - _ScreenSpaceReflectionsContributeTransparent: 1
     - _WobbleX: 1
     - _Wobble_X: 1
     - _Wobble_Y: 0
     - _Wobble_Z: 1
+    - _WritesColor: 1
     - _XRMotionVectorsPass: 1
     m_Colors:
     - _Fill: {r: 1, g: -0.2, b: 0, a: 0}

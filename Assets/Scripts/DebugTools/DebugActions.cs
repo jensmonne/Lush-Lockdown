@@ -1,11 +1,13 @@
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine.SceneManagement;
 
 /// <summary>
 /// The commands behind the debug menu. Plain static methods, so they can also be called from
 /// other scripts, keyboard shortcuts or context menus.
 /// </summary>
-public static class DebugActions
+[AutoStaticsCleanup]
+public static partial class DebugActions
 {
     private static PuzzleSequenceManager sequenceManager;
 
