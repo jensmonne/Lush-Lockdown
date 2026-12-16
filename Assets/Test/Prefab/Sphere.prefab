@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 846326716624051151}
   - component: {fileID: 4232289802311828481}
   - component: {fileID: 8206140764866744507}
+  - component: {fileID: 4832110787770773947}
   m_Layer: 0
   m_Name: Sphere
   m_TagString: Untagged
@@ -128,7 +129,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RotatableRing
   CurrentAngle: 0
-  TargetSnapAngel: 0
+  TargetSnapAngle: 0
   RingPorts: 00000000010000000200000003000000i
   isBeingHeld: 0
   grabStartStepAngle: 90
@@ -139,6 +140,7 @@ MonoBehaviour:
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   poweredColor: {r: 0.2, g: 1, b: 0.85, a: 1}
   emissionIntensity: 2
+  logDebug: 0
 --- !u!54 &4232289802311828481
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -308,3 +310,51 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!114 &4832110787770773947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4201323730272216450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dab2ec8208a53b4cbb770ced561fb28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RingVisual
+  ringRadius: 0.5
+  tubeRadius: 0.05
+  popOut: 0.25
+  spokeCount: 6
+  spokeThickness: 0.025
+  hubRadius: 0.08
+  hubLength: 0.12
+  plateRadius: 0.38
+  plateThickness: 0.04
+  stubLength: 0.2
+  stubWidth: 0.1
+  portMarkLength: 0.2
+  bodyColor: {r: 0.55, g: 0.58, b: 0.62, a: 1}
+  plateColor: {r: 0.14, g: 0.16, b: 0.2, a: 1}
+  portOffColor: {r: 0.12, g: 0.14, b: 0.17, a: 1}
+  idleGlowColor: {r: 0.2, g: 0.85, b: 0.9, a: 1}
+  poweredGlowColor: {r: 1, g: 0.9, b: 0.2, a: 1}
+  glowIntensity: 2.5
+  capSprite: {fileID: -1834327651, guid: 5bca70bf6d088cd4782e2676d1bcf5c2, type: 3}
+  straightSprite: {fileID: 167782248, guid: 5bca70bf6d088cd4782e2676d1bcf5c2, type: 3}
+  cornerSprite: {fileID: 1827884231, guid: 5bca70bf6d088cd4782e2676d1bcf5c2, type: 3}
+  tSprite: {fileID: -1658524360, guid: 5bca70bf6d088cd4782e2676d1bcf5c2, type: 3}
+  crossSprite: {fileID: -1225726031, guid: 5bca70bf6d088cd4782e2676d1bcf5c2, type: 3}
+  capSpritePorts: 01000000i
+  straightSpritePorts: 0300000001000000i
+  cornerSpritePorts: 0100000002000000i
+  tSpritePorts: 030000000100000002000000i
+  crossSpritePorts: 00000000010000000200000003000000i
+  startSprite: {fileID: 39102565795484552, guid: 5bca70bf6d088cd4782e2676d1bcf5c2, type: 3}
+  endSprite: {fileID: -1868212749, guid: 5bca70bf6d088cd4782e2676d1bcf5c2, type: 3}
+  startEndIconWidth: 1.25
+  iconWidth: 1.4
+  iconIdleColor: {r: 0.55, g: 0.6, b: 0.55, a: 1}
+  iconPoweredColor: {r: 1, g: 1, b: 1, a: 1}
+  iconZ: -0.01
+  ringModelPrefab: {fileID: 0}

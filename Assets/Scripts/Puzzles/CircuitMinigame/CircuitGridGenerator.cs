@@ -40,6 +40,15 @@ public class CircuitGridGenerator : MonoBehaviour
     [Tooltip("Enable if the rotation direction feels reversed.")]
     [SerializeField] private bool invertRotation = false;
 
+    // Start/End icons come from the RingVisual on the Ring Prefab (used when the Start/End prefab is empty)
+    private Sprite startSprite;
+    private Sprite endSprite;
+    private float pointSpriteSize = 1.25f;
+
+    [Header("Ring Appearance")]
+    [Tooltip("On: every tile gets a ring with spokes that pops out of the circuit, with its ports lit up. Off: your own prefab model.")]
+    [SerializeField] private bool useRingVisual = true;
+
     [Header("Plants")]
     [SerializeField] private GameObject plantPrefab;
     [SerializeField] private int plantCount = 2;
@@ -101,6 +110,11 @@ public class CircuitGridGenerator : MonoBehaviour
         for (int i = 0; i < data.path.Count; i++) pathIndex[data.path[i]] = i;
 
         HashSet<Vector2Int> plantCells = ChoosePlantCells(pathIndex);
+
+        RingVisual icons = ringPrefab.GetComponent<RingVisual>();
+        startSprite = icons != null ? icons.StartSprite : null;
+        endSprite = icons != null ? icons.EndSprite : null;
+        pointSpriteSize = icons != null ? icons.StartEndIconWidth : 1.25f;
 
         if (!BuildCells(data, pathIndex, plantCells))
         {
@@ -238,11 +252,11 @@ public class CircuitGridGenerator : MonoBehaviour
 
                 if (cell == data.startPos)
                 {
-                    PlaceStatic(CreatePointObject(startPointPrefab, "StartPoint_3D", new Color(0.2f, 1f, 0.3f), new Vector3(0.65f, 0.65f, 0.65f)), objPos);
+                    PlaceStatic(CreatePointObject(startPointPrefab, "StartPoint_3D", new Color(0.2f, 1f, 0.3f), new Vector3(0.65f, 0.65f, 0.65f), startSprite), objPos);
                 }
                 else if (cell == data.endPos)
                 {
-                    PlaceStatic(CreatePointObject(endPointPrefab, "EndPoint_3D", new Color(1f, 0.65f, 0.1f), new Vector3(0.65f, 0.65f, 0.65f)), objPos);
+                    PlaceStatic(CreatePointObject(endPointPrefab, "EndPoint_3D", new Color(1f, 0.65f, 0.1f), new Vector3(0.65f, 0.65f, 0.65f), endSprite), objPos);
                 }
                 else if (plantCells.Contains(cell))
                 {
@@ -311,6 +325,15 @@ public class CircuitGridGenerator : MonoBehaviour
         TwistRing ring = PrepareRing(obj);
         if (ring == null) return null;
 
+        if (useRingVisual)
+        {
+            // Ring with spokes that pops out of the circuit, with only the real ports lit up.
+            RingVisual visual = obj.GetComponent<RingVisual>();
+            if (visual == null) visual = obj.AddComponent<RingVisual>();
+            visual.Build(shape);
+            ring.SetVisual(visual);
+        }
+
         ring.SetSnapPoint(localPos);
         ring.SetPowered(false);
 
@@ -363,12 +386,23 @@ public class CircuitGridGenerator : MonoBehaviour
         obj.transform.localScale = Vector3.one * tileScale * 0.8f;
     }
 
-    private GameObject CreatePointObject(GameObject prefab, string objectName, Color fallbackColor, Vector3 fallbackScale)
+    private GameObject CreatePointObject(GameObject prefab, string objectName, Color fallbackColor, Vector3 fallbackScale, Sprite icon)
     {
         GameObject obj;
         if (prefab != null)
         {
             obj = Instantiate(prefab, gridParent);
+        }
+        else if (icon != null)
+        {
+            obj = new GameObject(objectName);
+            obj.transform.SetParent(gridParent, false);
+
+            GameObject iconObj = new GameObject("Icon");
+            iconObj.transform.SetParent(obj.transform, false);
+            iconObj.AddComponent<SpriteRenderer>().sprite = icon;
+            float s = pointSpriteSize / Mathf.Max(0.0001f, icon.bounds.size.x);
+            iconObj.transform.localScale = new Vector3(s, s, 1f);
         }
         else
         {

@@ -42,6 +42,7 @@ public class TwistRing : XRSimpleInteractable
     private bool isTwisting;
     private Coroutine snapRoutine;
     private MaterialPropertyBlock propertyBlock;
+    private RingVisual visual;
 
     protected override void Awake()
     {
@@ -62,8 +63,20 @@ public class TwistRing : XRSimpleInteractable
         transform.localPosition = localPosition;
     }
 
+    /// <summary>Links the visuals (ring with lit ports). Without it, the ring tints its whole mesh instead.</summary>
+    public void SetVisual(RingVisual ringVisual)
+    {
+        visual = ringVisual;
+    }
+
     public void SetPowered(bool powered)
     {
+        if (visual != null)
+        {
+            visual.SetPowered(powered);
+            return;
+        }
+
         if (tintRenderers == null) return;
         if (propertyBlock == null) propertyBlock = new MaterialPropertyBlock();
 
