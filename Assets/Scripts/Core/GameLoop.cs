@@ -7,18 +7,21 @@ using UnityEngine.SceneManagement;
 
 /// <summary>
 /// The game loop of the escape room:
-///   Start   - fade in from black and start the clock (counts up, no time limit).
+///   Menu    - the scene fades in on the main menu (Start / Credits) inside the room. The puzzles stay locked
+///             and the clock waits. Without a menu the game starts straight away.
+///   Start   - the Start button: fade, hide the menu, unlock the first puzzle and start the clock
+///             (counts up, no time limit).
 ///   Play    - every solved puzzle is a checkpoint: where the player stood (or the puzzle's Respawn Point).
 ///   Death   - blackout, fade, respawn at the last checkpoint with all puzzle progress kept. The clock keeps
 ///             running, so dying costs time but never resets the room.
 ///   Win     - when the PuzzleSequenceManager completes (the vault opens): show the escape time,
-///             then fade out and go back to the main menu.
+///             fade out and reload the scene, which puts the player back on the menu in a fresh room.
 /// Put one in the scene (Systems). Everything it needs is found automatically.
 /// </summary>
 [AutoStaticsCleanup]
 public partial class GameLoop : MonoBehaviour
 {
-    public enum State { Playing, Respawning, Won }
+    public enum State { Menu, Playing, Respawning, Won }
 
     [Header("Links (found automatically if empty)")]
     [SerializeField] private PuzzleSequenceManager puzzleSequence;
@@ -26,7 +29,12 @@ public partial class GameLoop : MonoBehaviour
     [Tooltip("Optional: without a HealthScript the player can't die, so there are no respawns.")]
     [SerializeField] private HealthScript health;
 
+    [Header("Menu")]
+    [Tooltip("The main menu in this scene (hidden when the game starts). Leave empty to start playing right away.")]
+    [SerializeField] private GameObject menu;
+
     [Header("Win")]
+    [Tooltip("Only used when this scene has no menu. With a menu the scene reloads and shows it again.")]
     [SerializeField] private string menuSceneName = "MainMenu";
     [Tooltip("Seconds between the last puzzle being solved and the win message, so the vault can swing open.")]
     [SerializeField] private float winMessageDelay = 3f;
@@ -45,13 +53,13 @@ public partial class GameLoop : MonoBehaviour
     public UnityEvent onRespawn;
 
     private ScreenFader fader;
-    private float startTime;
+    private float startTime = -1f;
     private float endTime = -1f;
     private Vector3 checkpointFloor;
     private Vector3 checkpointForward;
 
-    public State CurrentState { get; private set; } = State.Playing;
-    public float ElapsedSeconds => (endTime >= 0f ? endTime : Time.time) - startTime;
+    public State CurrentState { get; private set; } = State.Menu;
+    public float ElapsedSeconds => startTime < 0f ? 0f : (endTime >= 0f ? endTime : Time.time) - startTime;
 
     private static GameLoop current;
     /// <summary>The GameLoop of the running scene, or null.</summary>
@@ -66,6 +74,9 @@ public partial class GameLoop : MonoBehaviour
 
         if (puzzleSequence == null) Debug.LogWarning("[GameLoop] No PuzzleSequenceManager, the game can't be won.", this);
         if (player == null) Debug.LogWarning("[GameLoop] No XR Origin, respawning won't move the player.", this);
+
+        // With a menu, the puzzles wait for the Start button. (Awake runs before the sequence's Start.)
+        if (menu != null && puzzleSequence != null) puzzleSequence.BeginOnStart = false;
     }
 
     private void OnEnable()
@@ -100,10 +111,47 @@ public partial class GameLoop : MonoBehaviour
 
         // Wait a frame so head tracking has put the camera where the player really is.
         yield return null;
-        SaveCheckpointHere();
-        startTime = Time.time;
+
+        if (menu != null)
+        {
+            menu.SetActive(true);
+            CurrentState = State.Menu;
+        }
+        else
+        {
+            BeginPlaying();
+        }
 
         if (fader != null) yield return fader.Fade(false, fadeSeconds);
+    }
+
+    // ---------- Menu ----------
+
+    /// <summary>Called by the menu's Start button.</summary>
+    public void StartGame()
+    {
+        if (CurrentState != State.Menu) return;
+        StartCoroutine(StartGameRoutine());
+    }
+
+    private IEnumerator StartGameRoutine()
+    {
+        CurrentState = State.Playing;   // blocks a second press during the fade
+        if (fader != null) yield return fader.Fade(true, fadeSeconds);
+
+        if (menu != null) menu.SetActive(false);
+        BeginPlaying();
+
+        if (fader != null) yield return fader.Fade(false, fadeSeconds);
+    }
+
+    private void BeginPlaying()
+    {
+        CurrentState = State.Playing;
+        SaveCheckpointHere();
+        startTime = Time.time;
+        if (puzzleSequence != null) puzzleSequence.Begin();
+        Debug.Log("[GameLoop] Game started.", this);
     }
 
     // ---------- Checkpoints ----------
@@ -196,7 +244,9 @@ public partial class GameLoop : MonoBehaviour
             yield return fader.Fade(true, fadeSeconds);
         }
 
-        SceneManager.LoadScene(menuSceneName);
+        // With the menu in this scene, a reload gives a fresh room with the menu up again.
+        if (menu != null) SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        else SceneManager.LoadScene(menuSceneName);
     }
 
     /// <summary>Seconds as m:ss, or h:mm:ss past an hour.</summary>

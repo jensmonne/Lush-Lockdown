@@ -17,7 +17,13 @@ public class PuzzleSequenceManager : MonoBehaviour
     [Tooltip("Called every time a puzzle in the sequence is solved, with the puzzle that was solved.")]
     public UnityEvent<Puzzle> onPuzzleSolved;
 
+    [Tooltip("Unlock the first puzzle as soon as the scene starts. Turned off by the GameLoop when the scene has a main menu: then the puzzles wait for Start.")]
+    [SerializeField] private bool beginOnStart = true;
+
     private int currentIndex;
+    private bool begun;
+
+    public bool BeginOnStart { get => beginOnStart; set => beginOnStart = value; }
 
     public Puzzle CurrentPuzzle => currentIndex < sequence.Count ? sequence[currentIndex] : null;
     public int SolvedCount => currentIndex;
@@ -30,6 +36,15 @@ public class PuzzleSequenceManager : MonoBehaviour
 
         foreach (var puzzle in sequence)
             puzzle.Solved += OnPuzzleSolved;
+
+        if (beginOnStart) Begin();
+    }
+
+    /// <summary>Unlocks the first puzzle. Called on Start, or by the GameLoop when the player presses Start.</summary>
+    public void Begin()
+    {
+        if (begun) return;
+        begun = true;
 
         if (sequence.Count == 0)
         {
