@@ -22,6 +22,13 @@ public static partial class DebugActions
 
     public static void SkipCurrentPuzzle()
     {
+        // Still on the main menu: the first skip presses Start instead.
+        if (GameLoop.Current != null && GameLoop.Current.CurrentState == GameLoop.State.Menu)
+        {
+            GameLoop.Current.StartGame();
+            return;
+        }
+
         if (SequenceManager == null)
         {
             Debug.LogWarning("[DebugActions] Can't skip: no PuzzleSequenceManager in this scene.");
