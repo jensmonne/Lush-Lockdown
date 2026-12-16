@@ -116,6 +116,16 @@ public class CircuitGridGenerator : MonoBehaviour
         endSprite = icons != null ? icons.EndSprite : null;
         pointSpriteSize = icons != null ? icons.StartEndIconWidth : 1.25f;
 
+        if (icons == null)
+        {
+            Debug.LogWarning($"[CircuitGridGenerator] Ring Prefab '{ringPrefab.name}' has no RingVisual component, so the Start/End sprites cannot be read. Add RingVisual to the prefab itself and assign the sprites there.", ringPrefab);
+        }
+        else
+        {
+            if (startSprite == null) Debug.LogWarning("[CircuitGridGenerator] RingVisual on the Ring Prefab has no Start Sprite assigned.", ringPrefab);
+            if (endSprite == null) Debug.LogWarning("[CircuitGridGenerator] RingVisual on the Ring Prefab has no End Sprite assigned.", ringPrefab);
+        }
+
         if (!BuildCells(data, pathIndex, plantCells))
         {
             //Don't leave it half-built/unfinished: otherwise a bare sphere is left hanging next to the start block.
@@ -389,6 +399,10 @@ public class CircuitGridGenerator : MonoBehaviour
     private GameObject CreatePointObject(GameObject prefab, string objectName, Color fallbackColor, Vector3 fallbackScale, Sprite icon)
     {
         GameObject obj;
+
+        // A sprite from RingVisual wins over a Start/End prefab, otherwise an old prefab hides the icon
+        if (icon != null) prefab = null;
+
         if (prefab != null)
         {
             obj = Instantiate(prefab, gridParent);
